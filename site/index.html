@@ -25,6 +25,12 @@ header::before{content:"";display:block;height:5px;background:linear-gradient(90
 .logo .wm small{font-size:11px;font-weight:600;color:var(--mut);margin-top:2px}
 h1::after{content:"";display:block;width:56px;height:5px;border-radius:3px;background:var(--sinal);margin-top:10px}
 .pn-stage{border-top:5px solid var(--radar)!important}
+.cta-rank{display:flex;align-items:center;justify-content:center;gap:14px;width:100%;margin:6px 0 18px;padding:26px 20px;border-radius:18px;background:var(--sinal);color:var(--tinta);text-decoration:none;font-weight:800;font-size:clamp(24px,5vw,38px);line-height:1.15;text-align:center;box-shadow:0 6px 0 #b77d00,0 12px 28px rgba(242,166,0,.35);transition:transform .12s,box-shadow .12s}
+.cta-rank small{display:block;font-size:clamp(14px,2.2vw,17px);font-weight:700;opacity:.85;margin-top:4px}
+.cta-rank .seta{font-size:1.2em}
+.cta-rank:hover{transform:translateY(-2px);box-shadow:0 8px 0 #b77d00,0 16px 32px rgba(242,166,0,.45)}
+.cta-rank:active{transform:translateY(4px);box-shadow:0 2px 0 #b77d00}
+.cta-rank:focus-visible{outline:4px solid var(--tinta);outline-offset:3px}
 .ind{border:1px dashed var(--line);border-radius:10px;padding:10px 12px;background:var(--nevoa)}
 .mk-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,160px),1fr));gap:12px;margin:12px 0}
 .sw{border-radius:12px;overflow:hidden;border:1px solid var(--line)}
@@ -688,7 +694,7 @@ function painel() {
   if (pn.modo === 'geral') slide = slideGeral(vs);
   else if (pn.modo === 'vereadores') slide = slideVereador(vs[pn.i], vs);
   else slide = slideTema(temasLeg[pn.i], vs);
-  app.innerHTML = '<div class="pn-modos" role="group" aria-label="Modo do painel">' + modos.map(([m, t, d, c]) => '<button type="button" data-m="' + m + '" style="--c:' + c + '" aria-pressed="' + (pn.modo === m) + '"><b>' + t + '</b><span>' + d + '</span></button>').join('') + '</div><div class="pn-top">' + segLeg() +
+  app.innerHTML = '<a class="cta-rank" href="#ranking"><span aria-hidden="true">🏆</span><span>Ver o Ranking dos vereadores<small>Quem mais trabalha na Câmara, em ordem</small></span><span class="seta" aria-hidden="true">→</span></a>' + '<div class="pn-modos" role="group" aria-label="Modo do painel">' + modos.map(([m, t, d, c]) => '<button type="button" data-m="' + m + '" style="--c:' + c + '" aria-pressed="' + (pn.modo === m) + '"><b>' + t + '</b><span>' + d + '</span></button>').join('') + '</div><div class="pn-top">' + segLeg() +
     '<button type="button" class="more" id="fs">Tela cheia</button></div>' +
     (chips ? '<div class="pn-tiles" role="group" aria-label="Ir para">' + chips + '</div>' : '') +
     '<div class="pn-stage" id="stage">' + slide +
