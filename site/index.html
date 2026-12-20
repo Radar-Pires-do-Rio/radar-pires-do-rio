@@ -46,8 +46,17 @@ h1::after{content:"";display:block;width:56px;height:5px;border-radius:3px;backg
 .top{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:10px 0}
 .logo{font-weight:800;font-size:18px;text-decoration:none;color:var(--ink);display:flex;align-items:center;gap:8px}
 .logo svg{flex:none}
-nav{display:flex;gap:4px;flex-wrap:nowrap;overflow-x:auto;width:100%;scrollbar-width:thin}
-nav a{flex:none}
+nav{display:none;width:100%;grid-template-columns:repeat(auto-fill,minmax(min(100%,190px),1fr));gap:6px;padding:4px 0 14px;max-height:calc(100vh - 110px);max-height:calc(100dvh - 110px);overflow-y:auto}
+header.aberto nav{display:grid}
+nav a{flex:none;background:var(--soft);display:flex;align-items:center;min-height:48px}
+.menu-btn{margin-left:auto;display:flex;align-items:center;gap:10px;font:inherit;font-weight:800;font-size:16px;color:#fff;background:var(--tinta);border:0;border-radius:10px;padding:10px 16px;min-height:48px;cursor:pointer}
+.menu-btn .ico{display:inline-flex;flex-direction:column;gap:4px}
+.menu-btn .ico i{display:block;width:20px;height:2.5px;border-radius:2px;background:currentColor;transition:transform .15s,opacity .15s}
+header.aberto .menu-btn .ico i:nth-child(1){transform:translateY(6.5px) rotate(45deg)}
+header.aberto .menu-btn .ico i:nth-child(2){opacity:0}
+header.aberto .menu-btn .ico i:nth-child(3){transform:translateY(-6.5px) rotate(-45deg)}
+.menu-btn .onde{font-weight:600;opacity:.8;font-size:14px;border-left:1px solid #ffffff55;padding-left:10px}
+@media (max-width:420px){.menu-btn .onde{display:none}}
 nav a{padding:10px 12px;border-radius:8px;text-decoration:none;color:var(--ink);font-weight:600;font-size:15px}
 nav a[aria-current=page]{background:var(--soft);color:var(--radar-esc);box-shadow:inset 0 -3px 0 var(--radar)}
 main{padding:20px 0 60px}
@@ -145,7 +154,8 @@ ol li,ul li{margin:4px 0}
 <body>
 <header><div class="wrap top">
   <a class="logo" href="#painel" aria-label="Radar de Pires do Rio, início"><svg class="marca" width="36" height="36" viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="vr" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#19b5ac" stop-opacity=".95"/><stop offset="1" stop-color="#19b5ac" stop-opacity="0"/></linearGradient></defs><rect width="64" height="64" rx="16" fill="#14213d"/><g fill="none" stroke="#7fd8d2" stroke-opacity=".55" stroke-width="2.4"><circle cx="32" cy="32" r="22"/><circle cx="32" cy="32" r="14"/><circle cx="32" cy="32" r="6"/></g><path d="M32 32 L32 10 A22 22 0 0 1 51.05 21 Z" fill="url(#vr)"/><line x1="32" y1="32" x2="51.05" y2="21" stroke="#19b5ac" stroke-width="3" stroke-linecap="round"/><circle cx="42.5" cy="17.5" r="4" fill="#f2a600"/><circle cx="32" cy="32" r="3" fill="#ffffff"/></svg><span class="wm"><b>RADAR</b><span>de Pires do Rio</span><small>A Câmara em dados oficiais</small></span></a>
-  <nav aria-label="Seções">
+  <button type="button" class="menu-btn" id="menu-btn" aria-expanded="false" aria-controls="menu"><span class="ico" aria-hidden="true"><i></i><i></i><i></i></span><span>Menu</span><span class="onde" id="menu-onde"></span></button>
+  <nav aria-label="Seções" id="menu">
     <a href="#painel">Painel</a><a href="#inicio">Vereadores</a><a href="#temas">Votos por tema</a><a href="#ranking">Ranking</a><a href="#indicadores">Indicadores</a><a href="#diarias">Diárias</a><a href="#emendas">Emendas e recursos</a><a href="#quebra-molas">Quebra-molas</a><a href="#bairros">Bairros</a><a href="#busca">Sua rua</a><a href="#repetidos">Pedidos que voltam</a><a href="#como-funciona">Como funciona</a>
   </nav>
 </div></header>
@@ -216,8 +226,20 @@ const fichaHash = v => 'v-' + v.k + '-' + v.lg;
 
 function setNav(h) {
   const base = h.startsWith('v-') ? 'inicio' : h;
-  document.querySelectorAll('nav a').forEach(a => a.setAttribute('aria-current', a.getAttribute('href') === '#' + base ? 'page' : 'false'));
+  let atual = '';
+  document.querySelectorAll('nav a').forEach(a => { const on = a.getAttribute('href') === '#' + base; a.setAttribute('aria-current', on ? 'page' : 'false'); if (on) atual = a.textContent; });
+  const o = document.getElementById('menu-onde'); if (o) { o.textContent = atual; o.hidden = !atual; }
+  abreMenu(false);
 }
+function abreMenu(on) {
+  const hd = document.querySelector('header'), b = document.getElementById('menu-btn');
+  if (!hd || !b) return;
+  hd.classList.toggle('aberto', on); b.setAttribute('aria-expanded', String(on));
+}
+document.getElementById('menu-btn').addEventListener('click', () => abreMenu(!document.querySelector('header').classList.contains('aberto')));
+document.getElementById('menu').addEventListener('click', e => { if (e.target.closest('a')) abreMenu(false); });
+document.addEventListener('click', e => { if (!e.target.closest('header')) abreMenu(false); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && document.querySelector('header.aberto')) { abreMenu(false); document.getElementById('menu-btn').focus(); } });
 
 function segLeg() {
   return '<div class="seg" role="group" aria-label="Legislatura">' + [2, 1].map(lg =>
