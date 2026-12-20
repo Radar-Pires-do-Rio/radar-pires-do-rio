@@ -1,0 +1,803 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Radar da Câmara de Pires do Rio</title>
+<meta name="claude:search" content="Site de transparência que mostra, só com dados oficiais da Câmara Municipal, a presença nas sessões, as propostas apresentadas e os votos de cada vereador. Tem fichas por vereador, busca por rua ou bairro e uma lista de pedidos que se repetem para o mesmo lugar. Fundo branco, pensado para o celular, parecido com um painel de transparência legislativa.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64' aria-hidden='true'%3E%3Cdefs%3E%3ClinearGradient id='vr' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%2319b5ac' stop-opacity='.95'/%3E%3Cstop offset='1' stop-color='%2319b5ac' stop-opacity='0'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='%2314213d'/%3E%3Cg fill='none' stroke='%237fd8d2' stroke-opacity='.55' stroke-width='2.4'%3E%3Ccircle cx='32' cy='32' r='22'/%3E%3Ccircle cx='32' cy='32' r='14'/%3E%3Ccircle cx='32' cy='32' r='6'/%3E%3C/g%3E%3Cpath d='M32 32 L32 10 A22 22 0 0 1 51.05 21 Z' fill='url(%23vr)'/%3E%3Cline x1='32' y1='32' x2='51.05' y2='21' stroke='%2319b5ac' stroke-width='3' stroke-linecap='round'/%3E%3Ccircle cx='42.5' cy='17.5' r='4' fill='%23f2a600'/%3E%3Ccircle cx='32' cy='32' r='3' fill='%23ffffff'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#ffffff;--ink:#14213d;--mut:#55606e;--line:#e2e6ec;--soft:#f3f5f8;--acc:#0b6f6a;--tinta:#14213d;--radar:#19b5ac;--radar-esc:#0b6f6a;--sinal:#f2a600;--nevoa:#f3f5f8;--hi:#e8f1fd;--hiink:#14213d;
+--s1:#257de0;--s2:#f47230;--s3:#00b894;--s4:#f2a600;--s5:#8a94a3;--neu:#c9ced6}
+:root,:root[data-theme=dark],:root[data-theme=light]{color-scheme:light}
+html,body{background:#ffffff}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Manrope,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+a{color:var(--acc)}
+header{border-bottom:1px solid var(--line);background:var(--bg);position:sticky;top:0;z-index:5}
+header::before{content:"";display:block;height:5px;background:linear-gradient(90deg,var(--tinta) 0 55%,var(--radar) 55% 88%,var(--sinal) 88%)}
+.logo .wm{display:flex;flex-direction:column;line-height:1}
+.logo .wm b{font-size:21px;font-weight:800;letter-spacing:.14em;color:var(--tinta)}
+.logo .wm span{font-size:12.5px;font-weight:700;color:var(--radar-esc);letter-spacing:.02em;margin-top:3px}
+.logo .wm small{font-size:11px;font-weight:600;color:var(--mut);margin-top:2px}
+h1::after{content:"";display:block;width:56px;height:5px;border-radius:3px;background:var(--sinal);margin-top:10px}
+.pn-stage{border-top:5px solid var(--radar)!important}
+.ind{border:1px dashed var(--line);border-radius:10px;padding:10px 12px;background:var(--nevoa)}
+.mk-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,160px),1fr));gap:12px;margin:12px 0}
+.sw{border-radius:12px;overflow:hidden;border:1px solid var(--line)}
+.sw i{display:block;height:72px}
+.sw div{padding:8px 10px;font-size:14px}
+.sw code{font-size:12.5px;color:var(--mut)}
+.selo{background:var(--tinta);color:#fff;border-bottom:4px solid var(--sinal)}
+.selo .wrap{padding-top:12px;padding-bottom:12px}
+.selo-t{margin:0;font-weight:800;font-size:clamp(16px,2.4vw,20px);max-width:none}
+.selo-s{margin:4px 0 0;font-size:13px;opacity:.85;max-width:none}
+.mk-hero{display:flex;gap:18px;align-items:center;flex-wrap:wrap;background:var(--nevoa);border-radius:16px;padding:22px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 16px}
+.top{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:10px 0}
+.logo{font-weight:800;font-size:18px;text-decoration:none;color:var(--ink);display:flex;align-items:center;gap:8px}
+.logo svg{flex:none}
+nav{display:flex;gap:4px;flex-wrap:nowrap;overflow-x:auto;width:100%;scrollbar-width:thin}
+nav a{flex:none}
+nav a{padding:10px 12px;border-radius:8px;text-decoration:none;color:var(--ink);font-weight:600;font-size:15px}
+nav a[aria-current=page]{background:var(--soft);color:var(--radar-esc);box-shadow:inset 0 -3px 0 var(--radar)}
+main{padding:20px 0 60px}
+h1{font-size:clamp(30px,6vw,46px);line-height:1.08;margin:8px 0 12px;font-weight:800}
+h2{font-size:24px;line-height:1.2;margin:36px 0 10px}
+h3{font-size:18px;margin:22px 0 8px}
+p{max-width:68ch}
+.lead{font-size:18px;color:var(--mut)}
+.note{font-size:14px;color:var(--mut)}
+.warn{border-left:4px solid var(--hi);background:var(--soft);padding:12px 14px;border-radius:6px;font-size:15px;max-width:72ch}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:10px;overflow:hidden;margin:6px 0 18px}
+.seg button{font:inherit;font-weight:600;border:0;background:transparent;color:var(--ink);padding:10px 14px;min-height:44px;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:12px}
+.card{display:block;border:1px solid var(--line);border-radius:12px;padding:14px 16px;text-decoration:none;color:var(--ink)}
+.card:hover,.card:focus-visible{border-color:var(--acc)}
+.card b{font-size:18px;display:block}
+.card .sub{color:var(--mut);font-size:14px}
+.mini{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:10px}
+.mini div{font-size:13px;color:var(--mut)}
+.mini strong{display:block;font-size:20px;color:var(--ink)}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px;margin:12px 0}
+.fig{background:var(--soft);border-radius:12px;padding:14px 16px}
+.fig .n{font-size:34px;font-weight:800;line-height:1.1}
+.fig .n a{color:var(--ink);text-decoration-color:var(--acc);text-underline-offset:4px}
+.fig .t{font-size:14px;color:var(--mut)}
+.fig.key{background:var(--hi);color:var(--hiink);border:1px solid #c9dcf7}.fig.key .t,.fig.key .n a{color:var(--hiink)}
+.bar{height:10px;background:var(--line);border-radius:6px;overflow:hidden;margin-top:8px}
+.bar i{display:block;height:100%;background:var(--acc)}
+.fig.key .bar{background:var(--bg)}
+details{border:1px solid var(--line);border-radius:10px;margin:8px 0}
+summary{cursor:pointer;padding:12px 14px;font-weight:700;min-height:44px;list-style-position:inside}
+summary .c{float:right;color:var(--mut);font-weight:600}
+.items{padding:0 14px 10px}
+.it{border-top:1px solid var(--line);padding:10px 0;font-size:15px}
+.it .h{font-size:13px;color:var(--mut)}
+.pill{display:inline-block;font-size:12px;font-weight:700;padding:2px 8px;border-radius:99px;background:var(--soft);margin-right:6px}
+.v-Sim{background:#dceafb}.v-Não{background:#fde4d7}.v-Abstenção,.v-Não-Votou{background:var(--soft)}
+.chart{margin:10px 0 6px}
+.crow{display:grid;grid-template-columns:minmax(0,9.5em) minmax(0,1fr) 3.2em;gap:8px;align-items:center;padding:4px 0;text-decoration:none;color:var(--ink);font-size:14px}
+a.crow:hover .cname,a.crow:focus-visible .cname{color:var(--acc);text-decoration:underline}
+.cname{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.track{display:flex;gap:2px;height:18px;border-radius:4px;overflow:hidden}
+.track span{display:block;height:100%;min-width:2px}
+.track span:last-child{border-radius:0 4px 4px 0}
+.cval{text-align:right;font-variant-numeric:tabular-nums;color:var(--mut)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:14px;color:var(--mut);margin:6px 0}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+#tip{position:fixed;z-index:20;pointer-events:none;background:var(--ink);color:var(--bg);font-size:13px;padding:6px 9px;border-radius:6px;max-width:260px;display:none}
+.panel{border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:14px 0}
+.panel h3{margin-top:0}
+table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line);vertical-align:top}th{font-size:13px;color:var(--mut);font-weight:700}td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+.pn-top{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin:6px 0 12px}
+.pn-stage{border:1px solid var(--line);border-radius:16px;padding:clamp(16px,3vw,32px);background:#fff;min-height:420px;box-shadow:0 1px 3px rgba(20,33,61,.06)}
+.pn-nav{display:flex;align-items:center;gap:10px;margin:14px 0}
+.pn-nav .count{flex:1;text-align:center;color:var(--mut);font-variant-numeric:tabular-nums}
+.pn-btn{font:inherit;font-weight:700;border:0;border-radius:10px;padding:12px 18px;min-height:48px;cursor:pointer;background:var(--ink);color:#fff}
+.pn-btn[disabled]{opacity:.35;cursor:default}
+.pn-chips{display:flex;gap:6px;overflow-x:auto;padding-bottom:6px;scrollbar-width:thin}
+.pn-chips button{flex:none;font:inherit;font-size:14px;font-weight:600;border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:99px;padding:8px 12px;min-height:40px;cursor:pointer}
+.pn-chips button[aria-current=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.pn-h{font-size:clamp(30px,5vw,48px);font-weight:800;line-height:1.05;margin:0 0 6px}
+.pn-sub{color:var(--mut);font-size:17px;margin:0 0 18px}
+.pn-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:14px}
+.pn-card{background:var(--soft);border-radius:14px;padding:16px 18px}
+.pn-card .k{font-size:14px;color:var(--mut);font-weight:600}
+.pn-card .v{font-size:clamp(30px,4vw,40px);font-weight:800;line-height:1.1;margin:4px 0}
+.pn-card .d{font-size:14px;color:var(--mut)}
+.pn-stage:fullscreen{overflow:auto;padding:48px}
+.pn-modos{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:10px;margin:6px 0 12px}
+.pn-modos button{font:inherit;text-align:left;border:0;border-radius:14px;padding:14px 16px;min-height:72px;cursor:pointer;color:#fff;background:var(--c);box-shadow:0 2px 0 rgba(0,0,0,.18);opacity:.82}
+.pn-modos button b{display:block;font-size:19px;font-weight:800}
+.pn-modos button span{font-size:13px;opacity:.95}
+.pn-modos button[aria-pressed=true]{opacity:1;outline:4px solid var(--c);outline-offset:3px}
+.pn-tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin:0 0 14px}
+.pn-tiles button{font:inherit;font-size:14px;font-weight:700;line-height:1.2;text-align:left;border:0;border-radius:12px;padding:12px;min-height:56px;cursor:pointer;color:#fff;background:var(--c);box-shadow:0 2px 0 rgba(0,0,0,.18)}
+.pn-tiles button:hover,.pn-modos button:hover{filter:brightness(1.08)}
+.pn-tiles button[aria-current=true]{outline:4px solid var(--c);outline-offset:3px}
+.pn-tiles button[aria-pressed=true]{outline:4px solid var(--c);outline-offset:3px}
+.pn-tiles button[aria-pressed=true]::before{content:"▶ "}
+.pn-tiles button[aria-pressed=false]{opacity:.85}
+.pn-tiles button[aria-current=true]::before{content:"▶ "}
+#ant{background:#5b6573}#prox{background:#1f5fae}
+.formula{background:var(--soft);border-radius:10px;padding:12px 14px;font-size:15px;max-width:72ch}
+input[type=search]{font:inherit;font-size:16px;width:100%;max-width:560px;padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);min-height:48px}
+input:focus-visible,button:focus-visible,a:focus-visible,summary:focus-visible,select:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+select{font:inherit;font-size:16px;padding:10px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);min-height:44px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.more{font:inherit;font-weight:700;border:1px solid var(--line);background:var(--bg);color:var(--acc);border-radius:8px;padding:10px 14px;min-height:44px;cursor:pointer;margin:6px 0}
+footer{border-top:1px solid var(--line);padding:20px 0 40px;font-size:14px;color:var(--mut)}
+ol li,ul li{margin:4px 0}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header><div class="wrap top">
+  <a class="logo" href="#painel" aria-label="Radar de Pires do Rio, início"><svg class="marca" width="36" height="36" viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="vr" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#19b5ac" stop-opacity=".95"/><stop offset="1" stop-color="#19b5ac" stop-opacity="0"/></linearGradient></defs><rect width="64" height="64" rx="16" fill="#14213d"/><g fill="none" stroke="#7fd8d2" stroke-opacity=".55" stroke-width="2.4"><circle cx="32" cy="32" r="22"/><circle cx="32" cy="32" r="14"/><circle cx="32" cy="32" r="6"/></g><path d="M32 32 L32 10 A22 22 0 0 1 51.05 21 Z" fill="url(#vr)"/><line x1="32" y1="32" x2="51.05" y2="21" stroke="#19b5ac" stroke-width="3" stroke-linecap="round"/><circle cx="42.5" cy="17.5" r="4" fill="#f2a600"/><circle cx="32" cy="32" r="3" fill="#ffffff"/></svg><span class="wm"><b>RADAR</b><span>de Pires do Rio</span><small>A Câmara em dados oficiais</small></span></a>
+  <nav aria-label="Seções">
+    <a href="#painel">Painel</a><a href="#inicio">Vereadores</a><a href="#temas">Votos por tema</a><a href="#ranking">Ranking</a><a href="#indicadores">Indicadores</a><a href="#diarias">Diárias</a><a href="#emendas">Emendas e recursos</a><a href="#quebra-molas">Quebra-molas</a><a href="#bairros">Bairros</a><a href="#busca">Sua rua</a><a href="#repetidos">Pedidos que voltam</a><a href="#como-funciona">Como funciona</a>
+  </nav>
+</div></header>
+<div class="selo"><div class="wrap"><p class="selo-t">O Radar não dá nota nem opinião política.</p><p class="selo-s"><a href="#como-funciona" style="color:#fff">A régua de avaliação está explicada na página.</a></p></div></div>
+<div id="tip" role="tooltip"></div><main class="wrap" id="app"><p class="note">Carregando os dados oficiais da Câmara…</p></main>
+<footer class="wrap">
+  <p>Todos os números vêm do sistema oficial da Câmara Municipal de Pires do Rio (<a href="https://sapl.piresdorio.go.leg.br/">sapl.piresdorio.go.leg.br</a>), publicado sob licença Creative Commons Atribuição-CompartilhaIgual 4.0. O Radar não dá nota nem opinião: só organiza o que a Câmara publicou.</p>
+  <p id="atualizado"></p>
+  <p class="ind">O Radar é um projeto independente, sem ligação com a Câmara Municipal nem com a Prefeitura de Pires do Rio. Não usa brasão nem cores oficiais. <a href="#marca">Identidade visual</a></p>
+  <p>Encontrou um erro? <a href="https://github.com/Radar-Pires-do-Rio/radar-pires-do-rio/issues" target="_blank" rel="noopener">Peça a correção aqui</a>, dizendo o número que está errado e onde ele aparece. Toda correção pedida é conferida no sistema da Câmara e feita o quanto antes.</p>
+</footer>
+<script>
+{
+const app = document.getElementById('app');
+let D = null, legAtual = 2;
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const norm = s => String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+const dataBR = d => d ? d.slice(8,10) + '/' + d.slice(5,7) + '/' + d.slice(0,4) : '';
+const brl = n => (n || 0).toLocaleString('pt-BR', {style: 'currency', currency: 'BRL', maximumFractionDigits: 0});
+const brl2 = n => (n || 0).toLocaleString('pt-BR', {style: 'currency', currency: 'BRL'});
+const pct = (a, b) => b ? Math.round(a / b * 1000) / 10 : 0;
+const fmt = n => n.toLocaleString('pt-BR');
+const B = () => D.base;
+const GN = {melhoria:'Pedidos de melhoria', cobranca:'Perguntas e cobranças', homenagem:'Homenagens', lei:'Propostas de lei', outros:'Outros'};
+const GD = {
+  melhoria:'Pedidos para a Prefeitura ou outro órgão fazer algo: consertar rua, limpar terreno, pôr quebra-molas, iluminação.',
+  cobranca:'Pedidos de informação: o vereador pergunta à Prefeitura como está um serviço, um gasto ou um contrato.',
+  homenagem:'Moções de aplauso e de pesar, votos de louvor, títulos de cidadão, nomes de rua e datas comemorativas.',
+  lei:'Projetos que criam ou mudam leis, a Lei Orgânica, resoluções e decretos legislativos.',
+  outros:'Requerimentos internos (pedir sessão extra, retirar um projeto), moções de repúdio, recursos e outros documentos.'
+};
+const GC = {melhoria:'var(--s1)', cobranca:'var(--s2)', homenagem:'var(--s3)', lei:'var(--s4)', outros:'var(--s5)'};
+const VC = {'Sim':'var(--s1)', 'Não':'var(--s2)', 'Abstenção':'var(--s5)', 'Não Votou':'var(--neu)'};
+const VORD = ['Sim', 'Não', 'Abstenção', 'Não Votou'];
+const VN = {'Sim':'Sim', 'Não':'Não', 'Abstenção':'Abstenção', 'Não Votou':'Não votou'};
+const legenda = itens => '<div class="legend">' + itens.map(([c, t]) => '<span><i style="background:' + c + '"></i>' + esc(t) + '</span>').join('') + '</div>';
+function crow(nome, href, segs, max, valTxt) {
+  const tot = segs.reduce((a, x) => a + x[0], 0);
+  const w = max ? tot / max * 100 : 0;
+  const tag = href ? 'a href="' + href + '"' : 'div';
+  return '<' + tag + ' class="crow"><span class="cname">' + esc(nome) + '</span><span class="track" style="width:' + w.toFixed(2) + '%">' +
+    segs.filter(x => x[0] > 0).map(x => '<span data-tip="' + esc(nome + ': ' + x[2] + ' ' + x[0]) + '" style="flex:' + x[0] + ';background:' + x[1] + '"></span>').join('') +
+    '</span><span class="cval">' + esc(valTxt) + '</span></' + (href ? 'a' : 'div') + '>';
+}
+const tip = document.getElementById('tip');
+document.addEventListener('pointerover', e => {
+  const t = e.target.closest && e.target.closest('[data-tip]');
+  if (!t) { tip.style.display = 'none'; return; }
+  tip.textContent = t.dataset.tip; tip.style.display = 'block';
+});
+document.addEventListener('pointermove', e => {
+  if (tip.style.display !== 'block') return;
+  const x = Math.min(e.clientX + 12, innerWidth - tip.offsetWidth - 8);
+  tip.style.left = x + 'px'; tip.style.top = (e.clientY + 14) + 'px';
+});
+const nomeLeg = lg => D.legislaturas[lg].numero + 'ª legislatura (' + D.legislaturas[lg].inicio.slice(0,4) + '–' + D.legislaturas[lg].fim.slice(0,4) + ')';
+const labelMat = m => esc(m.t) + ' nº ' + esc(m.n) + '/' + esc(m.a);
+const linkMat = id => B() + '/materia/' + encodeURIComponent(id);
+const linkSessao = id => B() + '/sessao/' + encodeURIComponent(id);
+const linkFicha = v => B() + '/parlamentar/' + encodeURIComponent(v.id_ficha);
+const linkRelPres = (v, tipo) => {
+  const [i, f] = v.mandato, br = d => d.slice(8,10) + '%2F' + d.slice(5,7) + '%2F' + d.slice(0,4);
+  return B() + '/sistema/relatorios/presenca?data_inicio_0=' + br(i) + '&data_inicio_1=' + br(f) + '&legislatura=' + v.lg + '&sessao_legislativa=&tipo=' + tipo + '&salvar=Pesquisar';
+};
+const autores = m => m.au.map(k => esc(D.nomes[k])).join(', ');
+const vereadoresDa = lg => D.vereadores.filter(v => v.lg === lg).sort((a, b) => norm(a.nome).localeCompare(norm(b.nome)));
+const fichaHash = v => 'v-' + v.k + '-' + v.lg;
+
+function setNav(h) {
+  const base = h.startsWith('v-') ? 'inicio' : h;
+  document.querySelectorAll('nav a').forEach(a => a.setAttribute('aria-current', a.getAttribute('href') === '#' + base ? 'page' : 'false'));
+}
+
+function segLeg() {
+  return '<div class="seg" role="group" aria-label="Legislatura">' + [2, 1].map(lg =>
+    '<button type="button" data-leg="' + lg + '" aria-pressed="' + (lg === legAtual) + '">' + (lg === 2 ? 'Atual (2025–2028)' : 'Anterior (2021–2024)') + '</button>').join('') + '</div>';
+}
+
+function inicio() {
+  const vs = vereadoresDa(legAtual);
+  const cob = D.cobertura[legAtual + '-ordinaria'];
+  app.innerHTML =
+    '<h1>Como seu vereador realmente trabalha, em números</h1>' +
+    '<p class="lead">Presença nas sessões, propostas apresentadas e votos registrados de todos os vereadores, com a mesma regra para todos. Cada número tem um link para a fonte oficial.</p>' +
+    segLeg() +
+    (legAtual === 1 ? '<p class="warn">Na legislatura anterior, a Câmara só registrou lista de presença em ' + cob.com_lista + ' das ' + cob.total + ' sessões ordinárias, e os votos de cada vereador só aparecem no sistema a partir de dezembro de 2023. Os números abaixo valem só para o que foi registrado.</p>' : '') +
+    graficos(vs) +
+    '<h2>Todos os vereadores</h2><p class="note">Em ordem alfabética. Toque no nome para ver tudo.</p>' +
+    '<div class="grid">' + vs.map(v => {
+      const p = v.presenca.ordinaria, tot = v.propostas.length, vt = Object.values(v.votos_total).reduce((a, b) => a + b, 0);
+      return '<a class="card" href="#' + fichaHash(v) + '"><b>' + esc(v.nome) + '</b><span class="sub">' + esc(v.partido || 'sem partido no cadastro') + ' · ' + esc(v.nome_completo) + '</span>' +
+        '<div class="mini"><div><strong>' + p.presente + '/' + p.sessoes_com_lista + '</strong>sessões ordinárias</div><div><strong>' + fmt(tot) + '</strong>propostas</div><div><strong>' + fmt(vt) + '</strong>votos registrados</div></div></a>';
+    }).join('') + '</div>';
+  app.querySelectorAll('[data-leg]').forEach(b => b.addEventListener('click', () => { legAtual = +b.dataset.leg; inicio(); }));
+}
+
+function graficos(vs) {
+  const pres = vs.map(v => { const p = v.presenca.ordinaria; return [v, p.presente, p.sessoes_com_lista]; }).sort((a, b) => (b[1] / Math.max(1, b[2])) - (a[1] / Math.max(1, a[2])) || b[1] - a[1]);
+  let h = '<div class="panel"><h3>Presença nas sessões ordinárias, da maior para a menor</h3><p class="note">Sessões em que esteve presente, entre as que tiveram lista de presença registrada. Conta do Radar.</p><div class="chart">' +
+    pres.map(([v, a, b]) => crow(v.nome, '#' + fichaHash(v), [[a, 'var(--s1)', 'presente em'], [b - a, 'var(--neu)', 'sem presença registrada em']], Math.max(...pres.map(x => x[2])), String(pct(a, b)).replace('.', ',') + '%')).join('') +
+    '</div>' + legenda([['var(--s1)', 'Presente'], ['var(--neu)', 'Sem presença registrada']]) + '</div>';
+  const maxP = Math.max(...vs.map(v => v.propostas.length));
+  h += '<div class="panel"><h3>Propostas apresentadas, por tipo</h3><p class="note">Inclui propostas assinadas em conjunto. Toque no nome para abrir cada lista.</p><div class="chart">' +
+    vs.map(v => crow(v.nome, '#' + fichaHash(v), D.grupos.map(([g]) => [v.grupos[g] || 0, GC[g], GN[g]]), maxP, fmt(v.propostas.length))).join('') +
+    '</div>' + legenda(D.grupos.map(([g]) => [GC[g], GN[g]])) + '</div>';
+  const cs = vs.filter(v => v.custo).sort((a, b) => (b.custo.bruto + b.custo.diarias) - (a.custo.bruto + a.custo.diarias));
+  if (cs.length && D.custo_info) {
+    const maxC = Math.max(...cs.map(v => v.custo.bruto + v.custo.diarias));
+    h += '<div class="panel"><h3>Quanto cada vereador custou à Câmara, do maior para o menor</h3><p class="note">Subsídio bruto pago na folha e diárias de viagem, somados no período desta legislatura (folha até ' + esc(D.custo_info.folha_ate) + '). Fonte: <a href="' + esc(D.custo_info.portal) + '/cidadao/transparencia/sgservidores" target="_blank" rel="noopener">portal da transparência da Câmara</a>.</p><div class="chart">' +
+      cs.map(v => crow(v.nome, '#' + fichaHash(v), [[Math.round(v.custo.bruto), 'var(--s1)', 'subsídio bruto R$'], [Math.round(v.custo.diarias), 'var(--s2)', 'diárias R$']], maxC, brl(v.custo.bruto + v.custo.diarias))).join('') +
+      '</div>' + legenda([['var(--s1)', 'Subsídio bruto'], ['var(--s2)', 'Diárias']]) + '<p class="note">O subsídio é fixado em lei e é quase igual para todos; a diferença entre os vereadores vem sobretudo das diárias. Não inclui encargos pagos pela Câmara. A Câmara declara que não existe cota parlamentar nem verba indenizatória.</p></div>';
+  }
+  const ex = vs.filter(v => v.exec && v.exec.total);
+  if (ex.length) {
+    const maxE = Math.max(...ex.map(v => VORD.reduce((a, k) => a + (v.exec.total[k] || 0), 0)));
+    h += '<div class="panel"><h3>Como votaram os projetos enviados pela Prefeitura</h3><p class="note">Votações nominais de projetos de lei, de lei complementar e de emenda à Lei Orgânica de autoria do Poder Executivo' + (legAtual === 1 ? ', registradas a partir de dezembro de 2023' : '') + '. Não é nota nem rótulo de governo ou oposição.</p><div class="chart">' +
+      ex.map(v => crow(v.nome, '#' + fichaHash(v), VORD.map(k => [v.exec.total[k] || 0, VC[k], VN[k]]), maxE, fmt(v.exec.total['Sim'] || 0) + ' sim')).join('') +
+      '</div>' + legenda(VORD.map(k => [VC[k], VN[k]])) + '<p class="note">"Não votou" é a anotação do sistema. Quem presidia a sessão costuma aparecer assim; a ficha de cada vereador mostra quem esteve na Mesa Diretora.</p></div>';
+  }
+  return h;
+}
+
+function itemMat(m, extra) {
+  return '<div class="it"><div class="h">' + labelMat(m) + ' · ' + esc(dataBR(m.d)) + (extra || '') + '</div>' +
+    '<div>' + esc(m.e) + '</div><div class="h">Autoria: ' + autores(m) + ' · <a href="' + linkMat(m.id) + '" target="_blank" rel="noopener">ver na Câmara</a></div></div>';
+}
+
+function listaPaginada(id, itens, render, passo) {
+  passo = passo || 25;
+  return '<div class="items" id="' + id + '" data-n="' + passo + '">' + itens.slice(0, passo).map(render).join('') +
+    (itens.length > passo ? '<button type="button" class="more" data-more="' + id + '">Mostrar mais (' + (itens.length - passo) + ')</button>' : '') + '</div>';
+}
+const listas = {};
+function ligarMais(root) {
+  root.querySelectorAll('[data-more]').forEach(b => b.addEventListener('click', () => {
+    const id = b.dataset.more, box = document.getElementById(id), L = listas[id];
+    const n = +box.dataset.n + 50; box.dataset.n = n;
+    box.innerHTML = L.itens.slice(0, n).map(L.render).join('') + (L.itens.length > n ? '<button type="button" class="more" data-more="' + id + '">Mostrar mais (' + (L.itens.length - n) + ')</button>' : '');
+    ligarMais(box);
+  }));
+}
+function lista(id, itens, render, passo) { listas[id] = {itens, render}; return listaPaginada(id, itens, render, passo); }
+
+function ficha(v) {
+  const po = v.presenca.ordinaria, pe = v.presenca.extraordinaria;
+  const vt = v.votos_total, vtot = Object.values(vt).reduce((a, b) => a + b, 0);
+  const mesa = v.mesa && v.mesa.length ? '<p class="note">Mesa Diretora, pelo cadastro da Câmara: ' + v.mesa.map(m => esc(m[1]) + ' em ' + esc(m[0])).join('; ') + '.</p>' : '';
+  const ausencias = po.ausencias.concat(pe.ausencias.map(a => a.concat(['extra']))).sort((a, b) => a[1] < b[1] ? 1 : -1);
+  const props = v.propostas.map(id => D.materias[id]);
+  const fimTxt = v.mandato[1] < D.legislaturas[v.lg].fim ? ' (mandato registrado até ' + dataBR(v.mandato[1]) + ')' : '';
+  const iniTxt = v.mandato[0] > D.legislaturas[v.lg].inicio ? ' (mandato registrado a partir de ' + dataBR(v.mandato[0]) + ')' : '';
+  let h = '<p><a href="#inicio">← Todos os vereadores</a></p>' +
+    '<h1>' + esc(v.nome) + '</h1>' +
+    '<p class="lead">' + esc(v.nome_completo) + ' · ' + esc(v.partido || 'sem partido no cadastro') + ' · ' + esc(nomeLeg(v.lg)) + esc(iniTxt + fimTxt) + '</p>' + mesa +
+    '<p class="note"><a href="' + linkFicha(v) + '" target="_blank" rel="noopener">Ficha oficial na Câmara</a> · contato: Câmara Municipal, telefone (64) 2018-1108</p>' +
+
+    '<h2>Presença nas sessões</h2>' +
+    '<div class="figs">' +
+      '<div class="fig key"><div class="n"><a href="' + linkRelPres(v, 1) + '" target="_blank" rel="noopener">' + po.presente + ' de ' + po.sessoes_com_lista + '</a></div><div class="t">sessões ordinárias com lista de presença registrada (' + String(pct(po.presente, po.sessoes_com_lista)).replace('.', ',') + '%, conta do Radar)</div><div class="bar"><i style="width:' + pct(po.presente, po.sessoes_com_lista) + '%"></i></div></div>' +
+      '<div class="fig"><div class="n"><a href="' + linkRelPres(v, 2) + '" target="_blank" rel="noopener">' + pe.presente + ' de ' + pe.sessoes_com_lista + '</a></div><div class="t">sessões extraordinárias com lista registrada (' + String(pct(pe.presente, pe.sessoes_com_lista)).replace('.', ',') + '%, conta do Radar)</div><div class="bar"><i style="width:' + pct(pe.presente, pe.sessoes_com_lista) + '%"></i></div></div>' +
+      '<div class="fig"><div class="n">' + (po.ausencias_justificadas + pe.ausencias_justificadas) + '</div><div class="t">ausências com justificativa registrada pela Câmara</div></div>' +
+    '</div>' +
+    '<p class="note">Os números entre "de" vêm da lista de presença oficial de cada sessão. Sessões em que a Câmara não registrou a presença de ninguém (' + (po.sessoes_sem_lista + pe.sessoes_sem_lista) + ' no período deste mandato) não contam contra ninguém. Por isso a porcentagem aqui pode ser maior que a do relatório oficial, que divide pelo total de sessões.</p>' +
+    (ausencias.length ? '<details><summary>Sessões sem presença registrada para ' + esc(v.nome) + ' <span class="c">' + ausencias.length + '</span></summary>' +
+      lista('aus', ausencias, a => { const s = D.sessoes[a[0]]; return '<div class="it"><div>' + esc(dataBR(a[1])) + ' · ' + esc(a[2]) + 'ª ' + esc(s ? s[2] : '') + (a[3] ? ' · <span class="pill">ausência justificada</span>' : '') + '</div><div class="h"><a href="' + linkSessao(a[0]) + '/presenca" target="_blank" rel="noopener">lista de presença oficial</a></div></div>'; }) + '</details>' : '') +
+
+    '<h2>Propostas apresentadas</h2>' +
+    '<p>' + esc(v.nome) + ' apresentou <strong><a href="' + B() + '/parlamentar/' + encodeURIComponent(v.id_ficha) + '/materias" target="_blank" rel="noopener">' + fmt(props.length) + ' propostas</a></strong> nesta legislatura, individualmente ou em conjunto. Proposta assinada em conjunto conta para todos os autores.</p>' +
+    D.grupos.map(([g]) => {
+      const its = props.filter(m => m.g === g);
+      return '<details><summary>' + esc(GN[g]) + ' <span class="c">' + its.length + '</span></summary><p class="note" style="padding:0 14px">' + esc(GD[g]) + '</p>' +
+        (its.length ? lista('g-' + g, its, m => itemMat(m)) : '<p class="note" style="padding:0 14px">Nenhuma proposta neste grupo.</p>') + '</details>';
+    }).join('') +
+
+    secCusto(v) +
+    secEmendas(v) +
+    secExec(v) +
+    '<h2>Como votou</h2>';
+  if (!vtot) {
+    h += '<p>O sistema da Câmara não tem votos individuais registrados para ' + esc(v.nome) + ' neste período. Os votos nominais só aparecem no sistema a partir de dezembro de 2023.</p>';
+  } else {
+    const ord = ['Sim', 'Não', 'Abstenção', 'Não Votou'];
+    h += '<div class="figs">' + ord.map(k => '<div class="fig"><div class="n">' + fmt(vt[k] || 0) + '</div><div class="t">' + (k === 'Não Votou' ? 'registrados como "Não votou"' : 'votos "' + k + '"') + '</div></div>').join('') + '</div>' +
+      '<p class="note">Votações nominais registradas no sistema da Câmara (desde dezembro de 2023). "Não votou" é como o sistema anota: pode ser ausência no momento do voto, impedimento ou quem presidia a sessão. O Radar não interpreta.</p>' +
+      '<h3>Votos por tema</h3><div class="chart">' + D.temas_voto.map(t => { const c = v.votos_tema[t] || {}; return [t, c, VORD.reduce((a, k) => a + (c[k] || 0), 0)]; }).filter(x => x[2]).map(([t, c, n]) => crow(t, '', VORD.map(k => [c[k] || 0, VC[k], VN[k]]), Math.max(...D.temas_voto.map(t2 => VORD.reduce((a, k) => a + ((v.votos_tema[t2] || {})[k] || 0), 0))), String(n))).join('') + '</div>' + legenda(VORD.map(k => [VC[k], VN[k]])) +
+      '<p class="note">O tema de cada votação é escolhido automaticamente pelas palavras do resumo oficial da matéria. Veja a regra em "Como funciona".</p>' +
+      '<div class="row"><label for="fv">Mostrar</label><select id="fv"><option value="">todos os votos</option>' + ord.map(k => '<option>' + k + '</option>').join('') + '</select><select id="ftm" aria-label="Tema"><option value="">todos os temas</option>' + D.temas_voto.map(t => '<option>' + esc(t) + '</option>').join('') + '</select></div><div id="votos"></div>';
+  }
+  app.innerHTML = h;
+  const fv = document.getElementById('fv');
+  const desenhaVotos = () => {
+    const f = fv.value, ft = document.getElementById('ftm').value, its = v.votos.filter(x => (!f || x[3] === f) && (!ft || (D.mat_votada[x[2]] || {}).tema === ft));
+    document.getElementById('votos').innerHTML = lista('vl', its, x => {
+      const m = D.mat_votada[x[2]] || {};
+      return '<div class="it"><div class="h">' + esc(dataBR(x[0])) + ' · ' + esc(m.tema || '') + ' · resultado: ' + esc(x[4]) + '</div><div><span class="pill v-' + esc(x[3]).replace(' ', '-') + '">' + esc(x[3]) + '</span>' + esc(m.t || '') + ' nº ' + esc(m.n || '') + '/' + esc(m.a || '') + ' – ' + esc(m.e || '') + '</div>' +
+        '<div class="h"><a href="' + linkMat(x[2]) + '" target="_blank" rel="noopener">matéria</a> · <a href="' + linkSessao(x[1]) + '" target="_blank" rel="noopener">sessão</a></div></div>';
+    });
+    ligarMais(document.getElementById('votos'));
+  };
+  if (fv) { fv.addEventListener('change', desenhaVotos); document.getElementById('ftm').addEventListener('change', desenhaVotos); desenhaVotos(); }
+  ligarMais(app);
+}
+
+function secCusto(v) {
+  let h = '<h2>Quanto custou à Câmara</h2>';
+  const c = v.custo;
+  if (!c || !D.custo_info) return h + '<p>O portal da transparência não tem lançamentos de folha ou diárias para ' + esc(v.nome) + ' neste período.</p>';
+  const portal = esc(D.custo_info.portal);
+  h += '<div class="figs"><div class="fig key"><div class="n">' + brl(c.bruto + c.diarias) + '</div><div class="t">total pago nesta legislatura: subsídio bruto e diárias</div></div>' +
+    '<div class="fig"><div class="n"><a href="' + portal + '/cidadao/transparencia/sgservidores" target="_blank" rel="noopener">' + brl(c.bruto) + '</a></div><div class="t">subsídio bruto, ' + c.meses + ' meses lançados na folha</div></div>' +
+    '<div class="fig"><div class="n"><a href="' + portal + '/cidadao/transparencia/diarias_cnt" target="_blank" rel="noopener">' + brl(c.diarias) + '</a></div><div class="t">diárias, ' + c.diarias_lista.length + (c.diarias_lista.length === 1 ? ' viagem' : ' viagens') + '</div></div></div>' +
+    (c.meses && c.bruto / c.meses < 1000 ? '<p class="warn">Os valores lançados na folha do portal para ' + esc(v.nome) + ' são muito baixos em vários meses (alguns de R$ 1,00). O Radar mostra como está publicado e não sabe o motivo.</p>' : '') +
+    '<p class="note">Valores brutos, antes dos descontos, como publicados no portal da transparência da Câmara (folha de ' + esc(D.custo_info.folha_de) + ' a ' + esc(D.custo_info.folha_ate) + '). Os descontos não aparecem porque são pessoais. Não inclui encargos pagos pela Câmara.</p>';
+  if (c.diarias_lista.length) h += '<details><summary>Diárias recebidas <span class="c">' + c.diarias_lista.length + '</span></summary>' +
+    lista('di', c.diarias_lista, d => '<div class="it"><div>' + esc(dataBR(d[0])) + ' · ' + esc(d[2] || 'destino não informado') + '</div><div class="h">' + brl2(d[1]) + (d[3] ? ' · ' + d[3] + ' diária' + (d[3] > 1 ? 's' : '') : '') + '</div></div>') + '</details>';
+  return h;
+}
+
+function secExec(v) {
+  const e = v.exec;
+  let h = '<h2>Projetos enviados pela Prefeitura</h2>';
+  if (!e || !e.total) return h + '<p>Não há votos nominais registrados de ' + esc(v.nome) + ' em projetos de autoria do Poder Executivo neste período.</p>';
+  const t = e.total, d = e.divididas || {}, n = VORD.reduce((a, k) => a + (t[k] || 0), 0), nd = VORD.reduce((a, k) => a + (d[k] || 0), 0);
+  const votou = (t['Sim'] || 0) + (t['Não'] || 0) + (t['Abstenção'] || 0);
+  h += '<div class="figs"><div class="fig key"><div class="n">' + fmt(t['Sim'] || 0) + ' de ' + fmt(votou) + '</div><div class="t">votos "Sim" nas votações em que ' + esc(v.nome) + ' votou (' + String(pct(t['Sim'] || 0, votou)).replace('.', ',') + '%, conta do Radar)</div></div>' +
+    '<div class="fig"><div class="n">' + fmt(t['Não'] || 0) + '</div><div class="t">votos "Não"</div></div>' +
+    '<div class="fig"><div class="n">' + fmt((t['Abstenção'] || 0)) + ' / ' + fmt(t['Não Votou'] || 0) + '</div><div class="t">abstenções / registrados como "Não votou"</div></div></div>' +
+    '<div class="chart">' + crow('Todas (' + n + ')', '', VORD.map(k => [t[k] || 0, VC[k], VN[k]]), n, '') +
+    (nd ? crow('Com divergência (' + nd + ')', '', VORD.map(k => [d[k] || 0, VC[k], VN[k]]), n, '') : '') + '</div>' + legenda(VORD.map(k => [VC[k], VN[k]])) +
+    '<p class="note">Conta as votações nominais de projetos de lei, de lei complementar e de emenda à Lei Orgânica de autoria do Poder Executivo. "Com divergência" são as votações em que pelo menos um vereador votou Não ou se absteve: das ' + D.exec_info.votacoes + ' votações desse tipo no sistema, ' + D.exec_info.divididas + ' tiveram divergência. Vetos e recursos ficam fora da conta, porque o sentido do voto "Sim" neles não é claro no sistema.</p>';
+  return h;
+}
+
+function bairros() {
+  const bs = D.bairros.filter(b => b[1].length >= 2);
+  const max = bs.length ? bs[0][1].length : 1;
+  const cap = s => s.replace(/(^|\s)(\S)/g, (m, a, b) => a + b.toUpperCase()).replace(/\b(De|Da|Do|Dos|Das)\b/g, w => w.toLowerCase());
+  app.innerHTML = '<h1>Pedidos por bairro</h1>' +
+    '<p class="lead">Quantos pedidos de melhoria e cobranças citam cada bairro no resumo oficial. Toque no bairro para ver os pedidos.</p>' +
+    '<p class="warn">Mais pedidos não quer dizer bairro mais abandonado nem vereador mais atuante ali. Muitos pedidos dizem só "no local que indica" e não entram nesta conta. Os nomes são lidos automaticamente do texto, e grafias diferentes do mesmo bairro foram juntadas.</p>' +
+    '<div class="panel"><div class="chart">' + bs.map(b => {
+      const ms = b[1].map(id => D.materias[id]);
+      const seg = D.grupos.filter(([g]) => g === 'melhoria' || g === 'cobranca').map(([g]) => [ms.filter(m => m.g === g).length, GC[g], GN[g]]);
+      return crow(cap(b[0]), '#busca', seg, max, String(b[1].length)).replace('href="#busca"', 'href="#busca" data-q="' + esc(b[0]) + '"');
+    }).join('') + '</div>' + legenda([[GC.melhoria, GN.melhoria], [GC.cobranca, GN.cobranca]]) +
+    '<p class="note">Bairros citados só uma vez ficam de fora do gráfico, mas aparecem na busca por rua ou bairro.</p></div>';
+  app.querySelectorAll('[data-q]').forEach(a => a.addEventListener('click', () => { buscaInicial = a.dataset.q; }));
+}
+let buscaInicial = '';
+
+function temas() {
+  let tema = D.temas_voto[0];
+  const draw = () => {
+    const vs = vereadoresDa(legAtual), rows = vs.map(v => [v, v.votos_tema[tema] || {}]).filter(([, c]) => VORD.some(k => c[k]));
+    const max = Math.max(1, ...rows.map(([, c]) => VORD.reduce((a, k) => a + (c[k] || 0), 0)));
+    const nv = Object.values(D.mat_votada).filter(m => m.tema === tema).length;
+    document.getElementById('tm').innerHTML = '<p class="note">' + nv + ' matérias deste tema tiveram votação nominal registrada nas duas legislaturas.</p>' +
+      (rows.length ? '<div class="chart">' + rows.map(([v, c]) => crow(v.nome, '#' + fichaHash(v), VORD.map(k => [c[k] || 0, VC[k], VN[k]]), max, (c['Não'] || 0) ? (c['Não'] + ' não') : '')).join('') + '</div>' + legenda(VORD.map(k => [VC[k], VN[k]])) : '<p>Nenhum voto nominal registrado neste tema nesta legislatura.</p>');
+  };
+  app.innerHTML = '<h1>Como cada vereador vota, por tema</h1><p class="lead">Escolha um assunto e veja como cada vereador votou nas votações nominais registradas pela Câmara.</p>' + segLeg() +
+    '<div class="pn-tiles" role="group" aria-label="Tema">' + D.temas_voto.map((t, i) => '<button type="button" data-t="' + esc(t) + '" style="--c:' + ['#1f5fae', '#b4531c', '#0a7d63', '#7a4fb3', '#a8336b', '#8a6300', '#2f6f8f', '#4d6b1e'][i % 8] + '" aria-pressed="' + (t === tema) + '">' + esc(t) + '</button>').join('') + '</div>' +
+    '<div class="panel" id="tm"></div><p class="note">Os votos nominais só aparecem no sistema a partir de dezembro de 2023. O tema é escolhido automaticamente pelas palavras do resumo de cada matéria; a regra está em "Como funciona". Toque no nome do vereador para ver cada voto.</p>';
+  app.querySelectorAll('[data-t]').forEach(b => b.addEventListener('click', () => { tema = b.dataset.t; app.querySelectorAll('[data-t]').forEach(x => x.setAttribute('aria-pressed', x === b)); draw(); }));
+  app.querySelectorAll('[data-leg]').forEach(b => b.addEventListener('click', () => { legAtual = +b.dataset.leg; temas(); }));
+  draw();
+}
+
+function mesesMandato(v) {
+  const hoje = new Date().toISOString().slice(0, 10);
+  const ini = v.mandato[0], fim = v.mandato[1] && v.mandato[1] < hoje ? v.mandato[1] : hoje;
+  return Math.max(1, (new Date(fim) - new Date(ini)) / (1000 * 60 * 60 * 24 * 30.44));
+}
+function indices(vs) {
+  const cs = vs.map(v => {
+    const po = v.presenca.ordinaria, pe = v.presenca.extraordinaria, p = v.primeiro || {}, m = mesesMandato(v);
+    // projetos de lei próprios: sem resoluções internas da Câmara e contando uma vez o projeto reapresentado com o mesmo texto
+    const key = v.k.replace(/-/g, ' '), vistos = new Set();
+    let lei = 0;
+    v.propostas.forEach(id => { const x = D.materias[id]; if (!x || x.g !== 'lei' || x.t === 'PRES' || !x.pa.includes(key)) return; const e = norm(x.e).replace(/\W+/g, ' ').trim().slice(0, 70); if (vistos.has(e)) return; vistos.add(e); lei++; });
+    return {v, m, curto: m < 12, pres: pct(po.presente + pe.presente, po.sessoes_com_lista + pe.sessoes_com_lista), lei, cob: p.cobranca || 0, mel: p.melhoria || 0};
+  });
+  const base = cs.filter(c => !c.curto).length ? cs.filter(c => !c.curto) : cs;
+  // régua: 100 = média dos vereadores da legislatura (sem os mandatos curtos)
+  const md = f => Math.max(1e-9, base.reduce((a, c) => a + f(c), 0) / base.length);
+  const AP = md(c => c.pres), AL = md(c => c.lei / c.m), AM = md(c => c.mel / c.m), AC = md(c => c.cob / c.m);
+  cs.forEach(c => {
+    c.pPres = c.pres / AP * 100; c.pLei = c.lei / c.m / AL * 100; c.pMel = c.mel / c.m / AM * 100; c.pCob = c.cob / c.m / AC * 100;
+    c.atu = Math.round((c.pPres + c.pLei) / 2);
+    c.dem = Math.round((c.pMel + c.pCob) / 2);
+    const cap = x => Math.min(200, x);
+    c.rk = Math.round((cap(c.pPres) + cap(c.pLei) + cap(c.pMel) + cap(c.pCob)) / 4);
+  });
+  return cs;
+}
+function ranking() {
+  const vs = vereadoresDa(legAtual);
+  const ix = indices(vs).sort((a, b) => (a.curto - b.curto) || b.rk - a.rk || b.pLei - a.pLei || norm(a.v.nome).localeCompare(norm(b.v.nome)));
+  const cap = x => Math.round(Math.min(200, x));
+  const mx = Math.max(100, ...ix.filter(c => !c.curto).map(c => c.rk));
+  let pos = 0;
+  let h = '<h1>Ranking de atuação</h1><p class="lead">Os vereadores em ordem, pela mesma conta para todos: presença, projetos de lei, pedidos de melhoria e cobranças à Prefeitura.</p>' + segLeg() +
+    '<div class="formula"><strong>Fórmula:</strong> média de quatro partes com o mesmo peso (25% cada): presença nas sessões, projetos de lei próprios, pedidos de melhoria próprios e perguntas e cobranças próprias à Prefeitura. Cada parte é comparada com a média da Câmara, em que 100 é a média. Para que uma única parte não decida o ranking sozinha, cada uma vale no máximo 200, o dobro da média. Custo, diárias, emendas e votos não entram. <a href="#como-funciona">Regras completas</a>.</div>' +
+    (legAtual === 1 ? '<p class="warn">Na legislatura anterior, a presença foi registrada só em parte do período. Compare com cuidado.</p>' : '') +
+    '<div class="panel"><h3>Ranking de atuação, ' + esc(nomeLeg(legAtual)) + '</h3><div class="chart">' +
+    ix.map(c => { const n = c.curto ? '–' : (++pos) + 'º'; return crow(n + ' ' + c.v.nome + (c.curto ? ' *' : ''), '#' + fichaHash(c.v), [[Math.min(c.rk, mx), c.curto ? '#c9ced6' : (c.rk >= 100 ? '#0b6f6a' : '#0b6f6a99'), 'pontos']], mx, String(c.rk)); }).join('') +
+    '</div><p class="note">100 é a média da Câmara. Barras mais claras ficam abaixo da média.' + (ix.some(c => c.curto) ? ' * Mandato de menos de 12 meses: fica à parte e não entra na média.' : '') + '</p></div>' +
+    '<div class="panel"><div class="scroll"><table><thead><tr><th>Posição</th><th>Vereador</th><th class="num">Pontos</th><th class="num">Presença</th><th class="num">Leis</th><th class="num">Pedidos de melhoria</th><th class="num">Cobranças</th></tr></thead><tbody>' +
+    (() => { let p2 = 0; return ix.map(c => '<tr><td>' + (c.curto ? '–' : (++p2) + 'º') + '</td><td><a href="#' + fichaHash(c.v) + '">' + esc(c.v.nome) + '</a></td><td class="num"><strong>' + c.rk + '</strong></td><td class="num">' + cap(c.pPres) + '</td><td class="num">' + cap(c.pLei) + '</td><td class="num">' + cap(c.pMel) + '</td><td class="num">' + cap(c.pCob) + '</td></tr>').join(''); })() +
+    '</tbody></table></div><p class="note">Cada coluna mostra a parte já comparada com a média (100) e limitada a 200. As quantidades de cada vereador estão em <a href="#indicadores">Indicadores</a>.</p></div>' +
+    '<p class="note">O ranking mede quantidade de trabalho registrado na Câmara, não a qualidade, o resultado nem posição política. Pedidos repetidos contam cada vez, e um projeto de lei importante vale o mesmo que um simples.</p>';
+  app.innerHTML = h;
+  app.querySelectorAll('[data-leg]').forEach(b => b.addEventListener('click', () => { legAtual = +b.dataset.leg; ranking(); }));
+}
+const f1 = n => n.toLocaleString('pt-BR', {maximumFractionDigits: 1});
+function indicadores() {
+  const vs = vereadoresDa(legAtual);
+  const ix = indices(vs);
+  const ord = (k, k2) => ix.slice().sort((a, b) => (a.curto - b.curto) || b[k] - a[k] || (k2 ? b[k2] - a[k2] : 0) || norm(a.v.nome).localeCompare(norm(b.v.nome)));
+  const ex = vs.filter(v => v.exec && v.exec.divididas).sort((a, b) => { const na = (a.exec.divididas['Não'] || 0) + (a.exec.divididas['Abstenção'] || 0), nb = (b.exec.divididas['Não'] || 0) + (b.exec.divididas['Abstenção'] || 0); return nb - na; });
+  const barra = (lista, campo, cor, rot) => { const mxB = Math.max(100, ...lista.filter(c => !c.curto).map(c => c[campo])); return '<div class="chart">' + lista.map(c => crow(c.v.nome + (c.curto ? ' *' : ''), '#' + fichaHash(c.v), [[Math.min(c[campo], mxB), c.curto ? '#c9ced6' : (c[campo] >= 100 ? cor : cor + '99'), rot]], mxB, String(c[campo]))).join('') + '</div>' + '<p class="note">100 é a média da Câmara nesta legislatura. Acima de 100, o vereador está acima da média; abaixo de 100, abaixo dela. Barras mais claras ficam abaixo da média.</p>' + (lista.some(c => c.curto) ? '<p class="note">* Mandato de menos de 12 meses: aparece no fim, em cinza, e não entra no cálculo da média, porque um período curto distorce a comparação por mês.</p>' : ''); };
+  let h = '<h1>Indicadores</h1><p class="lead">Contas feitas pelo Radar com os dados oficiais, com a fórmula aberta. Cada lista vai do maior para o menor. Servem para comparar com a mesma régua, não para dar nota de quem é melhor.</p>' + segLeg() +
+    (legAtual === 1 ? '<p class="warn">Na legislatura anterior, a presença e os votos foram registrados só em parte do período. Compare com cuidado.</p>' : '') +
+    '<h2>Índice de demandas: pedidos de melhoria, perguntas e cobranças</h2>' +
+    '<div class="formula"><strong>Fórmula:</strong> média de duas partes. (1) Pedidos de melhoria (indicações e pedidos de providência) e (2) perguntas e cobranças à Prefeitura (pedidos e requerimentos de informação), em que o vereador é o primeiro autor. Cada parte é contada por mês de mandato, para não prejudicar quem ficou menos tempo, e comparada com a média da Câmara: 100 é a média, 200 é o dobro da média, 50 é a metade.</div>' +
+    '<div class="panel"><h3>Índice de demandas, do maior para o menor</h3>' + barra(ord('dem', 'pMel'), 'dem', '#b4531c', 'índice de demandas') + '</div>' +
+    '<div class="panel"><div class="scroll"><table><thead><tr><th>Vereador</th><th class="num">Índice</th><th class="num">Pedidos de melhoria</th><th class="num">Perguntas e cobranças</th><th class="num">Meses de mandato</th></tr></thead><tbody>' +
+      ord('dem', 'pMel').map(c => '<tr><td><a href="#' + fichaHash(c.v) + '">' + esc(c.v.nome) + '</a></td><td class="num"><strong>' + c.dem + '</strong></td><td class="num">' + c.mel + '</td><td class="num">' + c.cob + '</td><td class="num">' + f1(c.m) + '</td></tr>').join('') +
+    '</tbody></table></div></div>' +
+    '<p class="note">O índice mostra quanto o vereador pediu e cobrou, não se a Prefeitura atendeu: a Câmara não registra o resultado de cada pedido. Pedidos repetidos contam cada vez.</p>' +
+    '<h2>Índice de atuação legislativa</h2>' +
+    '<div class="formula"><strong>Fórmula:</strong> média de duas partes, cada uma comparada com a média da Câmara (100 é a média, 200 é o dobro, 50 é a metade). (1) Presença: porcentagem de presença nas sessões ordinárias e extraordinárias com lista registrada. (2) Projetos de lei em que o vereador é o primeiro autor, por mês de mandato. Não entram homenagens nem resoluções sobre a organização interna da Câmara, que costumam ser propostas pela presidência. Um projeto reapresentado com o mesmo texto conta uma vez.</div>' +
+    '<div class="panel"><h3>Índice de atuação legislativa, do maior para o menor</h3>' + barra(ord('atu', 'pres'), 'atu', '#1f5fae', 'índice de atuação') + '</div>' +
+    '<div class="panel"><div class="scroll"><table><thead><tr><th>Vereador</th><th class="num">Índice</th><th class="num">Presença</th><th class="num">Projetos de lei próprios</th></tr></thead><tbody>' +
+      ord('atu', 'pres').map(c => '<tr><td><a href="#' + fichaHash(c.v) + '">' + esc(c.v.nome) + '</a></td><td class="num"><strong>' + c.atu + '</strong></td><td class="num">' + String(c.pres).replace('.', ',') + '%</td><td class="num">' + c.lei + '</td></tr>').join('') +
+    '</tbody></table></div></div>' +
+    '<p class="note">Os índices medem quantidade de trabalho registrado, não a qualidade nem o resultado. Um projeto de lei importante vale o mesmo que um simples. Propostas assinadas só como coautor não entram, para não contar a mesma proposta várias vezes.</p>' +
+    (ex.length ? '<h2>Votos nos projetos da Prefeitura que tiveram divergência</h2><div class="panel"><p class="note">Só as <a href="#como-funciona">votações nominais com pelo menos um voto Não ou abstenção</a>. Ordem: quem mais votou Não ou se absteve aparece primeiro.</p><div class="chart">' +
+      (() => { const mx = Math.max(...ex.map(v => VORD.reduce((a, k) => a + (v.exec.divididas[k] || 0), 0))); return ex.map(v => crow(v.nome, '#' + fichaHash(v), VORD.map(k => [v.exec.divididas[k] || 0, VC[k], VN[k]]), mx, ((v.exec.divididas['Não'] || 0) + (v.exec.divididas['Abstenção'] || 0)) + ' não ou abst.')).join(''); })() +
+      '</div>' + legenda(VORD.map(k => [VC[k], VN[k]])) + '<p class="note">Atenção: são poucas votações (' + D.exec_info.divididas + ' nas duas legislaturas), então uma única votação muda bastante o retrato.</p></div>' : '');
+  app.innerHTML = h;
+  app.querySelectorAll('[data-leg]').forEach(b => b.addEventListener('click', () => { legAtual = +b.dataset.leg; indicadores(); }));
+}
+
+const QM = /quebra[- ]?mola|redutor(es)? de velocidade|lombada|faixa elevada|ondulac/;
+function quebraMolas() {
+  const its = Object.values(D.materias).filter(m => m.g === 'melhoria' && QM.test(norm(m.e))).sort((a, b) => (b.d || '').localeCompare(a.d || ''));
+  const por = {};
+  its.forEach(m => m.au.forEach(k => { por[k] = por[k] || {t: 0, p: 0}; por[k].t++; if (m.pa.includes(k)) por[k].p++; }));
+  const rank = Object.entries(por).sort((a, b) => b[1].t - a[1].t || b[1].p - a[1].p);
+  const anos = {};
+  its.forEach(m => { anos[m.a] = (anos[m.a] || 0) + 1; });
+  const mx = rank.length ? Math.max(...rank.map(r => r[1].t)) : 1;
+  app.innerHTML = '<h1>Monitor de quebra-molas</h1><p class="lead">' + its.length + ' pedidos de quebra-molas, lombadas, faixas elevadas ou redutores de velocidade desde 2021, pelo resumo oficial de cada pedido.</p>' +
+    '<div class="figs"><div class="fig key"><div class="n">' + its.length + '</div><div class="t">pedidos no total, de 2021 a hoje</div></div>' + Object.keys(anos).sort().reverse().map(a => '<div class="fig"><div class="n">' + anos[a] + '</div><div class="t">pedidos em ' + esc(a) + '</div></div>').join('') + '</div>' +
+    '<div class="panel"><h3>Quem mais pediu, do maior para o menor</h3><div class="chart">' + rank.map(([k, r]) => crow(D.nomes[k], '', [[r.p, 'var(--s1)', 'como primeiro autor'], [r.t - r.p, 'var(--neu)', 'como coautor']], mx, String(r.t))).join('') + '</div>' +
+    legenda([['var(--s1)', 'Como primeiro autor'], ['var(--neu)', 'Como coautor']]) + '<p class="note">Soma as duas legislaturas. Total: ' + its.length + ' pedidos; um pedido assinado por vários vereadores aparece na barra de cada um. Pedido não quer dizer que o quebra-molas foi feito.</p></div>' +
+    '<h2>Todos os pedidos</h2>' + lista('qm', its, m => itemMat(m));
+  ligarMais(app);
+}
+
+function busca() {
+  app.innerHTML = '<h1>O que foi pedido para a sua rua ou bairro</h1>' +
+    '<p class="lead">Digite o nome da rua, avenida, praça ou bairro. Aparecem os pedidos de melhoria e as cobranças que citam esse lugar, com quem pediu e quando.</p>' +
+    '<p><label for="q" class="note">Rua ou bairro</label><br><input type="search" id="q" placeholder="Ex.: Castelo Branco, Maratá, Setor Industrial" autocomplete="off"></p>' +
+    '<p class="note">A busca olha o resumo oficial de cada pedido (a ementa). Quando o resumo só diz "no local que indica", o endereço está no documento completo da Câmara e não aparece aqui.</p><div id="res"></div>';
+  const q = document.getElementById('q'), res = document.getElementById('res');
+  const ped = Object.values(D.materias).filter(m => m.g === 'melhoria' || m.g === 'cobranca').sort((a, b) => (b.d || '').localeCompare(a.d || ''));
+  const ped2 = ped.map(m => [norm(m.e), m]);
+  const run = () => {
+    const t = norm(q.value).trim();
+    if (t.length < 3) { res.innerHTML = '<p class="note">Digite pelo menos 3 letras.</p>'; return; }
+    const termos = t.split(/\s+/);
+    const its = ped2.filter(([e]) => termos.every(w => e.includes(w))).map(x => x[1]);
+    const porAutor = {};
+    its.forEach(m => m.au.forEach(k => porAutor[k] = (porAutor[k] || 0) + 1));
+    res.innerHTML = '<h2>' + fmt(its.length) + ' pedido' + (its.length === 1 ? '' : 's') + ' encontrado' + (its.length === 1 ? '' : 's') + '</h2>' +
+      (its.length ? '<p class="note">Por vereador: ' + Object.entries(porAutor).sort((a, b) => b[1] - a[1]).map(([k, n]) => esc(D.nomes[k]) + ' (' + n + ')').join(', ') + '</p>' : '') +
+      lista('br', its, m => itemMat(m, ' · ' + esc(GN[m.g])));
+    ligarMais(res);
+  };
+  q.addEventListener('input', run);
+  if (buscaInicial) { q.value = buscaInicial; buscaInicial = ''; }
+  run();
+}
+
+function repetidos() {
+  const R = D.repetidos;
+  app.innerHTML = '<h1>Pedidos que voltam para o mesmo lugar</h1>' +
+    '<p class="lead">Quando o mesmo tipo de pedido aparece mais de uma vez para a mesma rua ou bairro, ele aparece aqui, com a contagem e as datas.</p>' +
+    '<p class="warn">Pedido repetido não prova que a Prefeitura ignorou o problema. O serviço pode ter sido feito e o problema ter voltado, ou o pedido pode ter sido refeito por outro vereador. O Radar só mostra o que foi pedido.</p>' +
+    '<p class="note">O agrupamento é automático: o Radar lê o nome do lugar e o assunto no resumo de cada pedido. Grafias diferentes do mesmo lugar (como "Nadim" e "Nadin") podem aparecer em grupos separados.</p>' +
+    '<div class="row"><label for="ft">Assunto</label><select id="ft"><option value="">todos</option>' + [...new Set(R.map(r => r.tema))].sort().map(t => '<option>' + esc(t) + '</option>').join('') + '</select></div><div id="rl"></div>';
+  const ft = document.getElementById('ft');
+  const run = () => {
+    const its = R.filter(r => !ft.value || r.tema === ft.value);
+    document.getElementById('rl').innerHTML = '<p class="note">' + its.length + ' grupos</p>' + its.map((r, i) => {
+      const ms = r.materias.map(id => D.materias[id]);
+      return '<details><summary>' + esc(r.local.replace(/^\w/, c => c.toUpperCase())) + ' · ' + esc(r.tema) + ' <span class="c">' + r.n + ' pedidos</span></summary>' +
+        '<p class="note" style="padding:0 14px">Datas: ' + ms.map(m => esc(dataBR(m.d))).join(', ') + '</p><div class="items">' + ms.map(m => itemMat(m)).join('') + '</div></details>';
+    }).join('');
+  };
+  ft.addEventListener('change', run); run();
+}
+
+function como() {
+  const t = D.totais, c = D.cobertura;
+  app.innerHTML = '<h1>Como o Radar funciona</h1>' +
+    '<p class="lead">O Radar baixa os dados do sistema oficial da Câmara (o SAPL), organiza e mostra. Não usa notícia, print, boato nem informação de fora da Câmara.</p>' +
+    '<h2>De onde vêm os números</h2><ul>' +
+      '<li>Fonte: <a href="' + B() + '" target="_blank" rel="noopener">sistema de processo legislativo da Câmara Municipal de Pires do Rio</a>, pela sua consulta pública de dados.</li>' +
+      '<li>Última coleta: ' + esc(D.gerado_em) + '. Foram lidas ' + fmt(t.sessoes) + ' sessões, ' + fmt(t.presencas) + ' registros de presença, ' + fmt(t.materias_api) + ' matérias e ' + fmt(t.votos) + ' votos individuais.</li>' +
+      '<li>Mesma regra para todos os vereadores, de todos os partidos. A lista sai sempre em ordem alfabética.</li></ul>' +
+    '<h2>Presença</h2><ul>' +
+      '<li>Conta as sessões ordinárias e extraordinárias dentro do período de mandato de cada vereador, como está no cadastro da Câmara.</li>' +
+      '<li>Só conta sessões em que a Câmara registrou lista de presença. Se o sistema não registrou a presença de ninguém numa sessão, ninguém leva falta por ela.</li>' +
+      '<li>Atual legislatura: lista registrada em ' + c['2-ordinaria'].com_lista + ' de ' + c['2-ordinaria'].total + ' sessões ordinárias e ' + c['2-extraordinaria'].com_lista + ' de ' + c['2-extraordinaria'].total + ' extraordinárias. Legislatura anterior: ' + c['1-ordinaria'].com_lista + ' de ' + c['1-ordinaria'].total + ' ordinárias e ' + c['1-extraordinaria'].com_lista + ' de ' + c['1-extraordinaria'].total + ' extraordinárias.</li>' +
+      '<li>A porcentagem é conta do Radar (presenças divididas pelas sessões com lista). O relatório oficial da Câmara divide pelo total de sessões, inclusive as sem lista, e por isso pode mostrar um número menor.</li>' +
+      '<li>A Câmara às vezes tem dois cadastros para a mesma pessoa (de mandatos diferentes). O Radar junta os dois pelo nome completo.</li></ul>' +
+    '<h2>Como as propostas são separadas</h2><p>A regra usa o tipo do documento e, em alguns casos, palavras do resumo oficial. É a mesma para todos:</p><ol>' +
+      '<li><strong>Homenagens:</strong> moções de aplauso e de pesar; e qualquer projeto ou requerimento cujo resumo fale em pesar, louvor, aplauso, parabéns, homenagem, título de cidadão ou de mérito, dar nome a rua ou lugar, ou criar data comemorativa.</li>' +
+      '<li><strong>Pedidos de melhoria:</strong> indicações e pedidos de providências.</li>' +
+      '<li><strong>Perguntas e cobranças:</strong> pedidos e requerimentos de informação, e requerimentos cujo resumo pede informações.</li>' +
+      '<li><strong>Propostas de lei:</strong> projetos de lei, de lei complementar, emendas à Lei Orgânica, projetos de resolução, decretos legislativos e emendas que não sejam homenagem.</li>' +
+      '<li><strong>Outros:</strong> o restante (requerimentos internos, moções de repúdio, recursos, denúncias).</li></ol>' +
+      '<p class="note">Por usar palavras do resumo, a separação automática pode errar em casos raros. Cada proposta tem o link do documento oficial para conferir.</p>' +
+    '<h2>Projetos enviados pela Prefeitura</h2><ul><li>Conta só votações nominais de projetos de lei, de lei complementar e de emenda à Lei Orgânica cujo autor, no sistema da Câmara, é o Poder Executivo.</li><li>Mostra quantas vezes cada vereador votou Sim, Não, se absteve ou foi registrado como "Não votou". A porcentagem de "Sim" é conta do Radar e só considera as vezes em que a pessoa votou.</li><li>Vetos e recursos ficam fora, porque o sistema não deixa claro se "Sim" ali é a favor ou contra a Prefeitura.</li><li>O Radar não classifica ninguém como governo ou oposição.</li></ul>' +
+    '<h2>Quanto custou</h2><ul><li>Subsídio: soma dos valores brutos (proventos) pagos a cada vereador na folha de pagamento publicada no portal da transparência da Câmara, mês a mês, de ' + esc((D.custo_info || {}).folha_de || '') + ' a ' + esc((D.custo_info || {}).folha_ate || '') + '. Inclui 13º e rescisões. Descontos não são mostrados, porque são pessoais.</li><li>Diárias: soma das diárias de viagem pagas a cada vereador, como publicadas no portal. Lançamentos repetidos com o mesmo número foram contados uma vez. O portal tem poucos lançamentos de diárias antes de 2023 (' + Object.entries((D.custo_info || {}).diarias_por_ano || {}).map(([a, n]) => a + ': ' + n).join(', ') + ' lançamentos por ano, de todos os favorecidos).</li><li>A Câmara declara que não existe cota parlamentar nem verba indenizatória desde 2022.</li><li>Não entram os encargos pagos pela Câmara sobre a folha nem o custo da estrutura da Câmara.</li></ul>' +
+    '<h2>Índices</h2><p>Os índices são contas do Radar, com a mesma régua para todos os vereadores da mesma legislatura. Em todos eles, 100 é a média da Câmara: 200 é o dobro da média e 50 é a metade. As quantidades são contadas por mês de mandato, e quem ficou menos de 12 meses no cargo aparece à parte, sem entrar na média.</p><ul><li><b>Índice de demandas:</b> média de duas partes: pedidos de melhoria (indicações e pedidos de providência) e perguntas e cobranças à Prefeitura (pedidos e requerimentos de informação) em que o vereador é o primeiro autor. Mede quanto o vereador pediu e cobrou, não se a Prefeitura atendeu, porque a Câmara não registra o resultado de cada pedido.</li><li><b>Índice de atuação legislativa:</b> média de duas partes: presença nas sessões com lista registrada e projetos de lei em que o vereador é o primeiro autor. Não entram homenagens nem resoluções sobre a organização interna da Câmara, que costumam vir da presidência. Um projeto reapresentado com o mesmo texto conta uma vez.</li></ul><p>Os índices medem quantidade de trabalho registrado, não a qualidade nem o resultado. <a href="#indicadores">Ver os índices.</a></p>' +
+    '<h2>Ranking de atuação</h2><p>Média de quatro partes com o mesmo peso (25% cada): presença nas sessões com lista registrada, projetos de lei próprios, pedidos de melhoria próprios e perguntas e cobranças próprias à Prefeitura. Cada parte é comparada com a média da Câmara (100) e limitada a 200, o dobro da média, para que uma só parte não decida o ranking. Custo, diárias, emendas e votos não entram: o ranking mede trabalho registrado, não posição política nem gasto. Quem ficou menos de 12 meses no mandato aparece à parte. <a href="#ranking">Ver o ranking.</a></p>' +
+    '<h2>Diárias</h2><p>As diárias vêm do portal da transparência da Câmara. O Radar marca como fora de Goiás os destinos em Brasília (DF) e em São Paulo; os demais destinos informados ficam em Goiás. Destino sem cidade aparece como local não identificado.</p>' +
+    '<h2>Emendas ao orçamento</h2><p>As emendas foram transcritas dos documentos oficiais anexados às leis do orçamento no sistema da Câmara, com o link de cada documento. Na emenda coletiva, o valor de cada autor é o total dividido em partes iguais: é uma estimativa do Radar. O resultado de cada emenda só aparece quando a Câmara registra a votação separada.</p>' +
+    '<h2>Temas das votações</h2><p>Cada matéria votada recebe um tema pelas palavras do seu resumo oficial, na ordem abaixo; vale o primeiro que combinar: ' + D.temas_voto.map(esc).join(', ') + '. Por ser automático, pode errar em casos raros; cada voto tem o link da matéria para conferir.</p>' +
+    '<h2>Votos</h2><ul><li>Só aparecem as votações nominais, em que o sistema registrou o voto de cada vereador. Isso começa em dezembro de 2023. Votações simbólicas registram só o resultado.</li>' +
+      '<li>"Não votou" é a anotação do próprio sistema. O Radar não interpreta o motivo.</li></ul>' +
+    '<h2>Conferência antes de publicar</h2><ul>' +
+      '<li>Presença: comparada com o relatório oficial de presença da Câmara, vereador por vereador, nas duas legislaturas e nos dois tipos de sessão. Bateu em 51 de 54 casos. Dois são o mesmo vereador com dois cadastros (o relatório oficial mostra o número no cadastro antigo). No outro, o sistema registra uma presença depois do fim do mandato que consta no cadastro, e o Radar não conta essa sessão.</li>' +
+      '<li>Propostas: a contagem de três vereadores, por ano e por tipo, foi comparada com a ficha oficial de cada um e bateu em todos os números.</li>' +
+      '<li>Votos: em todas as 458 votações com votos individuais, a soma dos votos bateu com o placar oficial registrado pela Câmara.</li></ul>' +
+    '<h2>O que é estimativa ou não foi confirmado</h2><ul>' +
+      '<li>As porcentagens de presença são conta do Radar.</li>' +
+      '<li>A separação das propostas em grupos e o agrupamento de pedidos repetidos são automáticos, feitos pelo texto do resumo.</li>' +
+      '<li>O partido mostrado é o último registrado no cadastro de filiação da Câmara.</li>' +
+      '<li>Dados que a Câmara ainda não lançou no sistema não aparecem. Dado ausente não é falta.</li></ul>' +
+    '<h2>Contato</h2><p>O Radar só mostra contatos públicos da Câmara. Telefone da Câmara: (64) 2018-1108. Endereço: Avenida Maria Guiotti, 74, Centro.</p>';
+}
+
+const FORA_RE = /bras[ií]lia|\bdf\b|s[ãa]o paulo|c[âa]mara dos deputados|ceap/i, INCERTO_RE = /centro de apoio municipal/i;
+const ondeDiaria = dest => FORA_RE.test(dest || '') ? 'fora' : INCERTO_RE.test(dest || '') || !dest ? 'incerto' : 'dentro';
+const DC = {dentro: '#0a7d63', fora: '#b4531c', incerto: '#8a94a3'}, DN = {dentro: 'Dentro de Goiás', fora: 'Fora de Goiás', incerto: 'Local não identificado'};
+function diarias() {
+  const vs = vereadoresDa(legAtual).filter(v => v.custo);
+  const por = vs.map(v => {
+    const t = {dentro: 0, fora: 0, incerto: 0}, n = {dentro: 0, fora: 0, incerto: 0};
+    (v.custo.diarias_lista || []).forEach(x => { const o = ondeDiaria(x[2]); t[o] += x[1] || 0; n[o]++; });
+    return [v, t, n, t.dentro + t.fora + t.incerto];
+  }).sort((a, b) => b[3] - a[3]);
+  const tot = k => por.reduce((a, x) => a + x[1][k], 0), qn = k => por.reduce((a, x) => a + x[2][k], 0);
+  const max = Math.max(1, ...por.map(x => x[3]));
+  const portal = esc((D.custo_info || {}).portal || '');
+  let h = '<h1>Diárias de viagem</h1><p class="lead">Quanto cada vereador recebeu em diárias, do maior para o menor, separando as viagens dentro de Goiás das viagens para fora do estado.</p>' + segLeg() +
+    '<div class="figs"><div class="fig key"><div class="n">' + brl(tot('dentro') + tot('fora') + tot('incerto')) + '</div><div class="t">em diárias nesta legislatura, ' + (qn('dentro') + qn('fora') + qn('incerto')) + ' viagens</div></div>' +
+    '<div class="fig"><div class="n" style="color:' + DC.dentro + '">' + brl(tot('dentro')) + '</div><div class="t">dentro de Goiás, ' + qn('dentro') + ' viagens</div></div>' +
+    '<div class="fig"><div class="n" style="color:' + DC.fora + '">' + brl(tot('fora')) + '</div><div class="t">fora de Goiás, ' + qn('fora') + ' viagens</div></div>' +
+    (qn('incerto') ? '<div class="fig"><div class="n">' + brl(tot('incerto')) + '</div><div class="t">local não identificado, ' + qn('incerto') + ' viagens</div></div>' : '') + '</div>' +
+    '<div class="panel"><h3>Diárias por vereador, do maior para o menor</h3><div class="chart">' +
+    por.map(([v, t, n, s]) => crow(v.nome, '#' + fichaHash(v), [[Math.round(t.dentro), DC.dentro, 'dentro de Goiás R$'], [Math.round(t.fora), DC.fora, 'fora de Goiás R$'], [Math.round(t.incerto), DC.incerto, 'local não identificado R$']], max, brl(s))).join('') +
+    '</div>' + legenda(['dentro', 'fora', 'incerto'].map(k => [DC[k], DN[k]])) + '</div>' +
+    '<h2>Cada viagem</h2>' + por.filter(x => x[3]).map(([v, t, n, s]) => '<details><summary>' + esc(v.nome) + ' <span class="c">' + brl(s) + ' · ' + (n.dentro + n.fora + n.incerto) + ' viagens</span></summary><ul>' +
+      v.custo.diarias_lista.slice().sort((a, b) => a[0] < b[0] ? 1 : -1).map(x => { const o = ondeDiaria(x[2]); return '<li><b style="color:' + DC[o] + '">' + DN[o] + ':</b> ' + esc(x[0].split('-').reverse().join('/')) + ', ' + esc(x[2]) + ', ' + brl2(x[1]) + (x[3] ? ' (' + String(x[3]).replace('.', ',') + ' diárias)' : '') + '</li>'; }).join('') + '</ul></details>').join('') +
+    (por.some(x => x[3]) ? '' : '<p>O portal não tem diárias lançadas para os vereadores desta legislatura.</p>') +
+    '<p class="note">Fonte: <a href="' + portal + '/cidadao/transparencia/diarias_cnt" target="_blank" rel="noopener">diárias publicadas no portal da transparência da Câmara</a>. O destino é o que o portal informa; o Radar marca como fora de Goiás os destinos em Brasília (DF) e em São Paulo. "Centro de Apoio Municipal" aparece sem cidade e fica como local não identificado. O portal tem poucos lançamentos de diárias antes de 2023.</p>';
+  app.innerHTML = h;
+  app.querySelectorAll('[data-leg]').forEach(b => b.addEventListener('click', () => { legAtual = +b.dataset.leg; diarias(); }));
+}
+
+const nomeK = k => { const v = D.vereadores.find(x => x.k === k); return v ? v.nome : k; };
+const vK = (k, lg) => D.vereadores.find(x => x.k === k && x.lg === lg) || D.vereadores.find(x => x.k === k);
+const brlE = v => v == null ? 'sem valor' : brl2(v);
+function cardEmenda(e) {
+  const aut = e.autores.length ? e.autores.map(k => { const v = vK(k, e.lg); return v ? '<a href="#' + fichaHash(v) + '">' + esc(v.nome) + '</a>' : esc(k); }).join(', ') : 'autores sem nome impresso no documento';
+  const rej = /Rejeitada/.test(e.status);
+  return '<div class="it"><div class="h">Orçamento de ' + e.ano + ' · emenda ' + esc(e.tipo) + (e.total ? ' · <b>' + brl2(e.total) + '</b>' : '') + (rej ? ' · <b style="color:#b4531c">rejeitada</b>' : '') + '</div>' +
+    '<div>Autoria: ' + aut + '</div><ul style="margin:6px 0 4px">' + e.itens.map(x => '<li>' + esc(x.d) + ': ' + brlE(x.v) + (x.saude ? ' <span class="note">(saúde)</span>' : '') + '</li>').join('') + '</ul>' +
+    '<div class="h">' + esc(e.status) + (e.nota ? ' ' + esc(e.nota) : '') + ' · <a href="' + esc(e.fonte) + '" target="_blank" rel="noopener">documento oficial</a></div></div>';
+}
+function secEmendas(v) {
+  const es = (D.emendas || []).filter(e => e.lg === v.lg && e.autores.includes(v.k));
+  const rs = (D.recursos || []).filter(([id]) => { const m = D.materias[id]; return m && v.propostas.some(x => x == id); });
+  if (!es.length && !rs.length) return '<h2>Emendas ao orçamento</h2><p>Não encontramos emendas ao orçamento de ' + esc(v.nome) + ' nos documentos publicados pela Câmara para esta legislatura. <a href="#emendas">Veja como o Radar procura.</a></p>';
+  return '<h2>Emendas ao orçamento e busca de recursos</h2>' + (es.length ? '<div class="items">' + es.map(cardEmenda).join('') + '</div>' : '<p>Sem emendas encontradas nesta legislatura.</p>') +
+    (rs.length ? '<details><summary>Pedidos e cobranças sobre recursos <span class="c">' + rs.length + '</span></summary><div class="items">' + rs.map(([id, k]) => itemMat(D.materias[id], ' · ' + REC_N[k])).join('') + '</div></details>' : '');
+}
+const REC_N = {pedido: 'pedido de recurso a deputado ou ao Estado', agradecimento: 'agradecimento por recurso recebido', cobranca: 'cobrança sobre emenda'};
+function emendas() {
+  const es = (D.emendas || []).filter(e => e.lg === legAtual);
+  const vs = vereadoresDa(legAtual);
+  const anos = [...new Set(es.map(e => e.ano))].sort();
+  // valor por vereador: emenda individual conta inteira; coletiva é dividida igualmente entre os autores (estimativa)
+  const por = vs.map(v => {
+    let ind = 0, col = 0, sau = 0, rej = 0, pen = 0;
+    es.forEach(e => { if (!e.autores.includes(v.k)) return; const f = 1 / e.autores.length; const val = e.total * f;
+      if (/Rejeitada/.test(e.status)) { rej += val; return; }
+      if (/ainda não mostra/.test(e.status)) { pen += val; return; }
+      if (e.autores.length > 1) col += val; else ind += val; sau += e.itens.filter(x => x.saude).reduce((a, x) => a + (x.v || 0), 0) * f; });
+    return [v, ind, col, rej, pen];
+  }).filter(x => x[1] + x[2] + x[3] + x[4] > 0).sort((a, b) => (b[1] + b[2] + b[4]) - (a[1] + a[2] + a[4]));
+  const max = Math.max(1, ...por.map(x => x[1] + x[2] + x[3] + x[4]));
+  const rec = (D.recursos || []).filter(([id]) => (D.materias[id] || {}).lg === legAtual);
+  let h = '<h1>Emendas e busca de recursos</h1><p class="lead">O que cada vereador propôs no orçamento da cidade e quando pediu recursos a deputados, ao Estado ou à União, pelos documentos oficiais da Câmara.</p>' + segLeg() +
+    '<div class="panel"><h3>Valor das emendas propostas por cada vereador, do maior para o menor</h3><p class="note">Emenda individual conta inteira. Emenda coletiva, assinada por um grupo, foi dividida em partes iguais entre os autores: <b>esse valor é uma estimativa do Radar</b>. Emendas impositivas seguem os artigos 142-A e 142-B da Lei Orgânica, que dão a cada vereador uma cota igual, com metade para a saúde.</p><div class="chart">' +
+    por.map(([v, ind, col, rej, pen]) => crow(v.nome, '#' + fichaHash(v), [[Math.round(ind), '#1f5fae', 'emenda individual R$'], [Math.round(col), '#0a7d63', 'parte estimada em emenda coletiva R$'], [Math.round(pen), '#f2a600', 'proposta ainda sem resultado R$'], [Math.round(rej), '#c9ced6', 'rejeitada R$']], max, brl(ind + col + pen))).join('') +
+    '</div>' + legenda([['#1f5fae', 'Emenda individual'], ['#0a7d63', 'Parte estimada em emenda coletiva'], ['#f2a600', 'Proposta ainda sem resultado'], ['#c9ced6', 'Rejeitada pelo plenário']]) + '<p class="note">O número ao lado de cada nome soma o que foi proposto, sem as emendas rejeitadas.</p></div>' +
+    (legAtual === 1 ? '<p class="warn">Orçamento de 2024: não encontramos no sistema da Câmara o documento com as emendas dos vereadores. Dado ausente não é falta: pode existir em outro lugar.</p>' : '<p class="warn">Orçamento de 2026: o Radar mostra as emendas individuais votadas uma a uma em 08/12/2025, com o resultado de cada uma. As emendas impositivas desse ano não aparecem em documento próprio no sistema da Câmara. Orçamento de 2027: as propostas foram apresentadas em 10/12/2026 e o sistema ainda não mostra o resultado de cada uma.</p>') +
+    anos.map(a => '<h2>Orçamento de ' + a + '</h2><div class="items">' + es.filter(e => e.ano === a).map(cardEmenda).join('') + '</div>').join('') +
+    '<h2>Busca de recursos fora da Prefeitura</h2><p>Pedidos a deputados, ao Governo do Estado ou à União, agradecimentos por recursos recebidos e cobranças sobre a aplicação de emendas, encontrados nas propostas registradas na Câmara.</p>' +
+    '<p class="note">A Câmara só registra o que vira proposta formal. Visitas e pedidos feitos direto aos gabinetes dos deputados não aparecem aqui. O dinheiro que chega por emenda de deputado é registrado pelo Governo Federal e pelo Estado em nome do deputado, não do vereador. Esta lista é montada automaticamente pelas palavras do resumo de cada proposta.</p>' +
+    (rec.length ? ['pedido', 'agradecimento', 'cobranca'].map(k => { const it = rec.filter(r => r[1] === k); return it.length ? '<details' + (k === 'pedido' ? ' open' : '') + '><summary>' + esc(REC_N[k][0].toUpperCase() + REC_N[k].slice(1)) + ' <span class="c">' + it.length + '</span></summary><div class="items">' + it.map(([id]) => itemMat(D.materias[id])).join('') + '</div></details>' : ''; }).join('') : '<p>Nenhuma proposta desse tipo encontrada nesta legislatura.</p>');
+  app.innerHTML = h;
+  app.querySelectorAll('[data-leg]').forEach(b => b.addEventListener('click', () => { legAtual = +b.dataset.leg; emendas(); }));
+}
+
+function marca() {
+  const sw = (n, c, u) => '<div class="sw"><i style="background:' + c + '"></i><div><b>' + n + '</b><br><code>' + c + '</code><br>' + u + '</div></div>';
+  app.innerHTML = '<h1>Identidade visual</h1><p class="lead">Nome de trabalho: Radar de Pires do Rio. O nome final ainda pode mudar.</p>' +
+    '<div class="mk-hero">' + (document.querySelector('.marca') || {outerHTML: ''}).outerHTML.replace('width="36" height="36"', 'width="96" height="96"') + '<div class="wm" style="display:flex;flex-direction:column;line-height:1"><b style="font-size:44px;font-weight:800;letter-spacing:.14em;color:var(--tinta)">RADAR</b><span style="font-size:22px;font-weight:700;color:var(--radar-esc);margin-top:6px">de Pires do Rio</span><small style="font-size:15px;color:var(--mut);margin-top:6px">A Câmara em dados oficiais</small></div></div>' +
+    '<h2>A marca</h2><p>Um radar visto de cima: os círculos são a cidade, o feixe verde-água passa por tudo com a mesma régua, e o ponto âmbar é o dado que aparece. A marca não lembra brasão, bandeira nem símbolo da Câmara ou da Prefeitura, e não usa cor de partido como cor principal.</p>' +
+    '<h2>Cores</h2><div class="mk-grid">' + sw('Tinta', '#14213d', 'Textos, títulos e fundo da marca') + sw('Radar', '#19b5ac', 'Feixe, faixas e destaques gráficos') + sw('Radar escuro', '#0b6f6a', 'Links e textos de destaque') + sw('Sinal', '#f2a600', 'O ponto do radar e marcadores') + sw('Névoa', '#f3f5f8', 'Fundos de caixas') + sw('Papel', '#ffffff', 'Fundo do site') + '</div>' +
+    '<p class="note">Os botões coloridos do painel usam oito tons escuros só para diferenciar um botão do outro, sem ligação com partido.</p>' +
+    '<h2>Letras</h2><p><b style="font-size:28px;letter-spacing:.14em">RADAR</b><br>Manrope, fonte gratuita do Google Fonts: extra-negrito para a marca e os títulos, normal para o texto. Números com largura fixa nas tabelas, para comparar fácil.</p>' +
+    '<h2>Uso</h2><ul><li>Fundo sempre branco, com a faixa tinta, radar e sinal no topo.</li><li>Títulos com um traço âmbar embaixo.</li><li>A marca nunca aparece junto do brasão da Câmara ou da Prefeitura.</li></ul>';
+}
+
+let pn = {modo: 'geral', i: 0};
+function painel() {
+  const vs = vereadoresDa(legAtual);
+  const temasLeg = D.temas_voto.filter(t => vs.some(v => VORD.some(k => (v.votos_tema[t] || {})[k])));
+  const total = pn.modo === 'vereadores' ? vs.length : pn.modo === 'temas' ? temasLeg.length : 1;
+  if (pn.i >= total) pn.i = 0;
+  const modos = [['geral', 'Visão geral', 'A Câmara em números', '#1f5fae'], ['vereadores', 'Por vereador', 'Uma tela para cada um', '#b4531c'], ['temas', 'Por tema', 'Como votaram em cada assunto', '#0a7d63']];
+  const CORES = ['#1f5fae', '#b4531c', '#0a7d63', '#7a4fb3', '#a8336b', '#8a6300', '#2f6f8f', '#4d6b1e'];
+  const tile = (txt, i) => '<button type="button" data-j="' + i + '" style="--c:' + CORES[i % CORES.length] + '" aria-current="' + (i === pn.i) + '">' + esc(txt) + '</button>';
+  let chips = '';
+  if (pn.modo === 'vereadores') chips = vs.map((v, i) => tile(v.nome, i)).join('');
+  if (pn.modo === 'temas') chips = temasLeg.map((t, i) => tile(t, i)).join('');
+  let slide = '';
+  if (pn.modo === 'geral') slide = slideGeral(vs);
+  else if (pn.modo === 'vereadores') slide = slideVereador(vs[pn.i], vs);
+  else slide = slideTema(temasLeg[pn.i], vs);
+  app.innerHTML = '<div class="pn-modos" role="group" aria-label="Modo do painel">' + modos.map(([m, t, d, c]) => '<button type="button" data-m="' + m + '" style="--c:' + c + '" aria-pressed="' + (pn.modo === m) + '"><b>' + t + '</b><span>' + d + '</span></button>').join('') + '</div><div class="pn-top">' + segLeg() +
+    '<button type="button" class="more" id="fs">Tela cheia</button></div>' +
+    (chips ? '<div class="pn-tiles" role="group" aria-label="Ir para">' + chips + '</div>' : '') +
+    '<div class="pn-stage" id="stage">' + slide +
+    (total > 1 ? '<div class="pn-nav"><button type="button" class="pn-btn" id="ant"' + (pn.i === 0 ? ' disabled' : '') + '>‹ Anterior</button><span class="count">' + (pn.i + 1) + ' de ' + total + '</span><button type="button" class="pn-btn" id="prox"' + (pn.i === total - 1 ? ' disabled' : '') + '>Próximo ›</button></div>' : '') +
+    '</div><p class="note">Use as setas do teclado ou os botões para passar. Todos os números vêm dos dados oficiais da Câmara; as regras estão em "Como funciona".</p>';
+  const go = j => { pn.i = Math.max(0, Math.min(total - 1, j)); painel(); };
+  app.querySelectorAll('[data-m]').forEach(b => b.addEventListener('click', () => { pn = {modo: b.dataset.m, i: 0}; painel(); }));
+  app.querySelectorAll('[data-leg]').forEach(b => b.addEventListener('click', () => { legAtual = +b.dataset.leg; pn.i = 0; painel(); }));
+  app.querySelectorAll('[data-j]').forEach(b => b.addEventListener('click', () => go(+b.dataset.j)));
+  const a = document.getElementById('ant'), n = document.getElementById('prox');
+  if (a) a.addEventListener('click', () => go(pn.i - 1));
+  if (n) n.addEventListener('click', () => go(pn.i + 1));
+  document.getElementById('fs').addEventListener('click', () => { const st = document.getElementById('stage'); try { const r = st.requestFullscreen && st.requestFullscreen(); if (r && r.catch) r.catch(() => {}); } catch (e) {} });
+  const cur = null;
+  if (cur && cur.scrollIntoView) cur.scrollIntoView({block: 'nearest', inline: 'center'});
+}
+addEventListener('keydown', e => {
+  if (!D || !location.hash.startsWith('#painel') && location.hash !== '' || /input|select|textarea/i.test((e.target.tagName || ''))) return;
+  if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+    const b = document.getElementById(e.key === 'ArrowRight' ? 'prox' : 'ant');
+    if (b && !b.disabled) { e.preventDefault(); b.click(); }
+  }
+});
+const card = (k, v, d) => '<div class="pn-card"><div class="k">' + k + '</div><div class="v">' + v + '</div><div class="d">' + d + '</div></div>';
+function slideGeral(vs) {
+  const lg = legAtual, ss = Object.values(D.sessoes).filter(x => x[3] === lg && (x[2] === 'Sessão Ordinária' || x[2] === 'Sessão Extraordinária'));
+  const props = new Set(); vs.forEach(v => v.propostas.forEach(id => props.add(id)));
+  const pg = {}; [...props].forEach(id => { const g = D.materias[id].g; pg[g] = (pg[g] || 0) + 1; });
+  const custo = vs.reduce((a, v) => a + (v.custo ? v.custo.bruto + v.custo.diarias : 0), 0);
+  const diar = vs.reduce((a, v) => a + (v.custo ? v.custo.diarias : 0), 0);
+  const vt = vs.reduce((a, v) => a + Object.values(v.votos_total).reduce((x, y) => x + y, 0), 0);
+  const ex = vs.filter(v => v.exec && v.exec.total);
+  const exSim = ex.reduce((a, v) => a + (v.exec.total['Sim'] || 0), 0), exVot = ex.reduce((a, v) => a + (v.exec.total['Sim'] || 0) + (v.exec.total['Não'] || 0) + (v.exec.total['Abstenção'] || 0), 0);
+  const qm = [...props].filter(id => D.materias[id].g === 'melhoria' && QM.test(norm(D.materias[id].e))).length;
+  return '<p class="pn-sub">' + esc(nomeLeg(lg)) + '</p><h2 class="pn-h">A Câmara de Pires do Rio em números</h2><p class="pn-sub">' + vs.length + ' vereadores, com a mesma régua para todos.</p>' +
+    '<div class="pn-grid">' +
+      card('Sessões ordinárias e extraordinárias', fmt(ss.length), 'até hoje nesta legislatura') +
+      card('Propostas apresentadas', fmt(props.size), (pg.melhoria || 0) + ' pedidos de melhoria, ' + (pg.cobranca || 0) + ' cobranças, ' + (pg.lei || 0) + ' propostas de lei, ' + (pg.homenagem || 0) + ' homenagens') +
+      card('Votos registrados', fmt(vt), 'votos nominais de cada vereador' + (lg === 1 ? ', desde dezembro de 2023' : '')) +
+      (exVot ? card('Projetos da Prefeitura', String(pct(exSim, exVot)).replace('.', ',') + '%', 'dos votos dados foram "Sim" (' + fmt(exSim) + ' de ' + fmt(exVot) + ')') : '') +
+      (custo ? card('Custo dos vereadores', brl(custo), 'subsídio bruto e diárias, até ' + esc(D.custo_info.folha_ate) + '; diárias: ' + brl(diar)) : '') +
+      card('Pedidos de quebra-molas', fmt(qm), 'pedidos de lombada, faixa elevada ou redutor') +
+    '</div>';
+}
+function slideVereador(v, vs) {
+  if (!v) return '<p>Sem vereadores nesta legislatura.</p>';
+  const po = v.presenca.ordinaria, pe = v.presenca.extraordinaria;
+  const pr = pct(po.presente + pe.presente, po.sessoes_com_lista + pe.sessoes_com_lista);
+  const e = v.exec && v.exec.total, ev = e ? (e['Sim'] || 0) + (e['Não'] || 0) + (e['Abstenção'] || 0) : 0;
+  const c = v.custo;
+  const qm = v.propostas.filter(id => D.materias[id].g === 'melhoria' && QM.test(norm(D.materias[id].e))).length;
+  const mesa = v.mesa && v.mesa.length ? ' · ' + v.mesa.map(m => m[1] + ' em ' + m[0]).join(', ') : '';
+  const maxP = Math.max(...vs.map(x => x.propostas.length));
+  return '<h2 class="pn-h">' + esc(v.nome) + '</h2><p class="pn-sub">' + esc(v.nome_completo) + ' · ' + esc(v.partido || 'sem partido no cadastro') + esc(mesa) + '</p>' +
+    '<div class="pn-grid">' +
+      (() => { const ix = indices(vs), me = ix.find(x => x.v === v), k2 = {dem: 'pMel', atu: 'pres'}, pos = k => ix.slice().sort((p, q) => (p.curto - q.curto) || q[k] - p[k] || q[k2[k]] - p[k2[k]] || norm(p.v.nome).localeCompare(norm(q.v.nome))).indexOf(me) + 1; const k3 = {dem: 'pMel', atu: 'pres', rk: 'pLei'}; k2.rk = 'pLei'; return me ? (me.curto ? '' : card('Ranking de atuação', pos('rk') + 'º de ' + ix.filter(x => !x.curto).length, me.rk + ' pontos; 100 é a média da Câmara')) + card('Índice de demandas', String(me.dem), pos('dem') + 'º de ' + ix.length + ' nesta legislatura (pedidos de melhoria e cobranças)') + card('Índice de atuação legislativa', String(me.atu), pos('atu') + 'º de ' + ix.length + ' nesta legislatura (presença e projetos de lei)') : ''; })() +
+      card('Presença nas sessões', String(pr).replace('.', ',') + '%', (po.presente + pe.presente) + ' de ' + (po.sessoes_com_lista + pe.sessoes_com_lista) + ' sessões com lista registrada') +
+      card('Propostas apresentadas', fmt(v.propostas.length), (v.grupos.melhoria || 0) + ' pedidos de melhoria, ' + (v.grupos.cobranca || 0) + ' cobranças, ' + (v.grupos.lei || 0) + ' de lei, ' + (v.grupos.homenagem || 0) + ' homenagens') +
+      (ev ? card('Projetos da Prefeitura', fmt(e['Sim'] || 0) + ' de ' + fmt(ev), 'votos "Sim"; ' + (e['Não'] || 0) + ' "Não", ' + (e['Abstenção'] || 0) + ' abstenções' + (e['Não Votou'] ? ', ' + e['Não Votou'] + ' "Não votou"' : '')) : card('Projetos da Prefeitura', '–', 'sem voto nominal registrado neste período')) +
+      (c ? card('Custo à Câmara', brl(c.bruto + c.diarias), 'subsídio ' + brl(c.bruto) + ' e diárias ' + brl(c.diarias)) : '') +
+      card('Quebra-molas pedidos', fmt(qm), 'entre os pedidos de melhoria') +
+    '</div><div class="chart" style="margin-top:16px">' + crow('Propostas por tipo', '', D.grupos.map(([g]) => [v.grupos[g] || 0, GC[g], GN[g]]), maxP, '') + '</div>' + legenda(D.grupos.map(([g]) => [GC[g], GN[g]])) +
+    '<p><a class="more" style="display:inline-block;text-decoration:none" href="#' + fichaHash(v) + '">Ver ficha completa</a></p>';
+}
+function slideTema(t, vs) {
+  if (!t) return '<p>Sem votos nominais registrados nesta legislatura.</p>';
+  const rows = vs.map(v => [v, v.votos_tema[t] || {}]).filter(([, c]) => VORD.some(k => c[k]));
+  const max = Math.max(1, ...rows.map(([, c]) => VORD.reduce((a, k) => a + (c[k] || 0), 0)));
+  const mats = Object.entries(D.mat_votada).filter(([, m]) => m.tema === t);
+  const ids = new Set(mats.map(([id]) => id));
+  const votosTema = vs.flatMap(v => v.votos.filter(x => ids.has(String(x[2]))));
+  const regs = {}; votosTema.forEach(x => { const r = regs[x[6]] = regs[x[6]] || {d: x[0], m: x[2], res: x[4], nao: 0}; if (x[3] === 'Não' || x[3] === 'Abstenção') r.nao++; });
+  const lista_ = Object.values(regs).sort((a, b) => b.d.localeCompare(a.d));
+  const div = lista_.filter(r => r.nao).length;
+  const recentes = (div ? lista_.filter(r => r.nao) : lista_).slice(0, 3);
+  return '<h2 class="pn-h">' + esc(t) + '</h2><p class="pn-sub">' + lista_.length + ' votações nominais neste tema nesta legislatura; em ' + div + ' houve voto contra ou abstenção.</p>' +
+    '<div class="chart">' + rows.map(([v, c]) => crow(v.nome, '#' + fichaHash(v), VORD.map(k => [c[k] || 0, VC[k], VN[k]]), max, (c['Não'] || 0) ? c['Não'] + ' não' : '')).join('') + '</div>' + legenda(VORD.map(k => [VC[k], VN[k]])) +
+    (recentes.length ? '<h3>' + (div ? 'Votações com divergência mais recentes' : 'Votações mais recentes') + '</h3>' + recentes.map(r => { const m = D.mat_votada[r.m] || {}; return '<div class="it"><div class="h">' + esc(dataBR(r.d)) + ' · resultado: ' + esc(r.res) + (r.nao ? ' · ' + r.nao + ' voto(s) contra ou abstenção' : '') + '</div><div>' + esc(m.t) + ' nº ' + esc(m.n) + '/' + esc(m.a) + ' – ' + esc(m.e) + '</div><div class="h"><a href="' + linkMat(r.m) + '" target="_blank" rel="noopener">ver na Câmara</a></div></div>'; }).join('') : '');
+}
+
+function route() {
+  if (!D) return;
+  const h = decodeURIComponent(location.hash.slice(1)) || 'painel';
+  setNav(h);
+  if (h.startsWith('v-')) {
+    const v = D.vereadores.find(x => fichaHash(x) === h);
+    if (v) { legAtual = v.lg; ficha(v); } else inicio();
+  } else if (h === 'busca') busca();
+  else if (h === 'repetidos') repetidos();
+  else if (h === 'bairros') bairros();
+  else if (h === 'temas') temas();
+  else if (h === 'painel') painel();
+  else if (h === 'diarias') diarias();
+  else if (h === 'emendas') emendas();
+  else if (h === 'marca') marca();
+  else if (h === 'indicadores') indicadores();
+  else if (h === 'ranking') ranking();
+  else if (h === 'quebra-molas') quebraMolas();
+  else if (h === 'como-funciona') como();
+  else inicio();
+  window.scrollTo(0, 0);
+}
+addEventListener('hashchange', route);
+fetch('data.json').then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).then(d => {
+  D = d;
+  document.getElementById('atualizado').textContent = 'Dados coletados em ' + d.gerado_em + ' (horário de Brasília).';
+  route();
+}).catch(e => { app.innerHTML = '<p class="warn">Não foi possível carregar os dados (' + esc(e.message) + '). Tente recarregar a página.</p>'; });
+}
+</script>
+</body>
+</html>

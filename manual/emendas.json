@@ -1,0 +1,1285 @@
+[
+ {
+  "ano": 2022,
+  "tipo": "impositiva coletiva",
+  "autores": [
+   "jose-sandro-barbosa",
+   "watevilo-benjamin-cotrim-junior",
+   "adriana-cristina-santana-sabino-soares",
+   "marcos-pires-da-silva"
+  ],
+  "itens": [
+   {
+    "d": "Equipamentos de som para o Centro de Convivência",
+    "v": 20000,
+    "saude": 0
+   },
+   {
+    "d": "Curso de costura industrial pelo SENAI",
+    "v": 16000,
+    "saude": 0
+   },
+   {
+    "d": "Equipamentos para a Sala do Empreendedor",
+    "v": 20000,
+    "saude": 0
+   },
+   {
+    "d": "Lousas brancas para as escolas",
+    "v": 60000,
+    "saude": 0
+   },
+   {
+    "d": "Kit pincel e apagador para professores",
+    "v": 10000,
+    "saude": 0
+   },
+   {
+    "d": "Sistema de monitoramento da frota municipal",
+    "v": 40000,
+    "saude": 0
+   },
+   {
+    "d": "Mata-burros para pequenos produtores rurais",
+    "v": 63000,
+    "saude": 0
+   },
+   {
+    "d": "Mamografias no mês de outubro",
+    "v": 60000,
+    "saude": 1
+   },
+   {
+    "d": "Equipamentos de mobilidade para pacientes",
+    "v": 30000,
+    "saude": 1
+   },
+   {
+    "d": "Ambulância para o Centro de Saúde",
+    "v": 139000,
+    "saude": 1
+   }
+  ],
+  "fonte": "https://sapl.piresdorio.go.leg.br/media/sapl/public/documentoacessorio/2021/851/emendas_dos_vereadores_-_plo_n._034.21.pdf",
+  "status": "Apresentada à Lei do Orçamento de 2022 (PLO 34/2021). O sistema não registra votação separada de cada emenda impositiva.",
+  "lg": 1,
+  "nota": "",
+  "total": 458000
+ },
+ {
+  "ano": 2022,
+  "tipo": "impositiva coletiva",
+  "autores": [
+   "cleber-pereira-barbosa",
+   "luis-jose-de-almeida",
+   "wanderley-luis-da-silva"
+  ],
+  "itens": [
+   {
+    "d": "Ambulância para o Centro de Saúde",
+    "v": 171765.01,
+    "saude": 1
+   },
+   {
+    "d": "Subvenção à ASSUNUTV (universitários)",
+    "v": 15000,
+    "saude": 0
+   },
+   {
+    "d": "Uniformes e EPIs para servidores da Garagem da Prefeitura",
+    "v": 25000,
+    "saude": 0
+   },
+   {
+    "d": "Subvenção à Escola Luz da Humanidade",
+    "v": 15000,
+    "saude": 0
+   },
+   {
+    "d": "Pista de caminhada na GO-330, sentido Av. Castelo Branco",
+    "v": 116765.01,
+    "saude": 0
+   }
+  ],
+  "fonte": "https://sapl.piresdorio.go.leg.br/media/sapl/public/documentoacessorio/2021/851/emendas_dos_vereadores_-_plo_n._034.21.pdf",
+  "status": "Apresentada à Lei do Orçamento de 2022 (PLO 34/2021). O sistema não registra votação separada de cada emenda impositiva.",
+  "lg": 1,
+  "nota": "",
+  "total": 343530.02
+ },
+ {
+  "ano": 2022,
+  "tipo": "impositiva coletiva",
+  "autores": [
+   "marina-mattos-de-aguiar",
+   "wilson-martins-ferreira",
+   "rodrigo-francisco-mesquita"
+  ],
+  "itens": [
+   {
+    "d": "Reforma do prédio da Rua Benedito Gonçalves de Araújo, 207 (Vila Nova), futura sede do CEAMA",
+    "v": 171765.01,
+    "saude": 1
+   },
+   {
+    "d": "Luminárias LED no Bairro Aristeu Ferreira e adjacentes",
+    "v": 70882.5,
+    "saude": 0
+   },
+   {
+    "d": "Subvenção à APROAAB (proteção animal)",
+    "v": 30000,
+    "saude": 0
+   },
+   {
+    "d": "Reforma da quadra coberta do Centro Poliesportivo Reinaldo Silva",
+    "v": 70882.5,
+    "saude": 0
+   }
+  ],
+  "fonte": "https://sapl.piresdorio.go.leg.br/media/sapl/public/documentoacessorio/2021/851/emendas_dos_vereadores_-_plo_n._034.21.pdf",
+  "status": "Apresentada à Lei do Orçamento de 2022 (PLO 34/2021). O sistema não registra votação separada de cada emenda impositiva.",
+  "lg": 1,
+  "nota": "",
+  "total": 343530.01
+ },
+ {
+  "ano": 2022,
+  "tipo": "impositiva coletiva",
+  "autores": [],
+  "itens": [
+   {
+    "d": "Equipamentos para cirurgias e tratamentos oculares",
+    "v": 171765.01,
+    "saude": 1
+   },
+   {
+    "d": "Subvenção à ASSUNUTV (universitários)",
+    "v": 30000,
+    "saude": 0
+   }
+  ],
+  "fonte": "https://sapl.piresdorio.go.leg.br/media/sapl/public/documentoacessorio/2021/851/emendas_dos_vereadores_-_plo_n._034.21.pdf",
+  "status": "Apresentada à Lei do Orçamento de 2022 (PLO 34/2021). O sistema não registra votação separada de cada emenda impositiva.",
+  "lg": 1,
+  "nota": "A última página publicada desta emenda está incompleta e as assinaturas não trazem nome impresso, por isso os autores não aparecem.",
+  "total": 201765.01
+ },
+ {
+  "ano": 2023,
+  "tipo": "impositiva coletiva",
+  "autores": [
+   "jose-sandro-barbosa",
+   "watevilo-benjamin-cotrim-junior",
+   "adriana-cristina-santana-sabino-soares",
+   "marcos-pires-da-silva"
+  ],
+  "itens": [
+   {
+    "d": "Bloquetes na Rua Abrão João Calil, Bairro Santa Cecília",
+    "v": 108444.56,
+    "saude": 0
+   },
+   {
+    "d": "Curso de costura industrial pelo SENAI",
+    "v": 16000,
+    "saude": 0
+   },
+   {
+    "d": "Lousa digital com projetor e computador",
+    "v": 15000,
+    "saude": 0
+   },
+   {
+    "d": "Quatro passarelas na via férrea",
+    "v": 135000,
+    "saude": 0
+   },
+   {
+    "d": "Subvenção à Associação Esportiva Império",
+    "v": 15000,
+    "saude": 0
+   },
+   {
+    "d": "Subvenção à APROAAB para castração animal",
+    "v": 50000,
+    "saude": 1
+   },
+   {
+    "d": "Mamografias no mês de outubro",
+    "v": 60000,
+    "saude": 1
+   },
+   {
+    "d": "Subvenção ao Projeto AME+ (pessoas com deficiência)",
+    "v": 30000,
+    "saude": 1
+   },
+   {
+    "d": "Projeto Dengue Móvel",
+    "v": 25000,
+    "saude": 1
+   },
+   {
+    "d": "Mochilas para agentes comunitários de saúde",
+    "v": 25000,
+    "saude": 1
+   },
+   {
+    "d": "Materiais permanentes para o CEAMA",
+    "v": 20000,
+    "saude": 1
+   },
+   {
+    "d": "Novembro Azul: exames de próstata",
+    "v": 39444.56,
+    "saude": 1
+   }
+  ],
+  "fonte": "https://sapl.piresdorio.go.leg.br/media/sapl/public/documentoacessorio/2022/867/emendas_impositivas_dos_vereadores_-_plo_n._037.22.pdf",
+  "status": "Apresentada à Lei do Orçamento de 2023 (PLO 37/2022), com valores ajustados em 08/11/2022. O sistema não registra votação separada de cada emenda impositiva.",
+  "lg": 1,
+  "nota": "",
+  "total": 538889.12
+ },
+ {
+  "ano": 2023,
+  "tipo": "impositiva individual",
+  "autores": [
+   "wanderley-luis-da-silva"
+  ],
+  "itens": [
+   {
+    "d": "Custeio da Saúde Municipal",
+    "v": 62361.14,
+    "saude": 1
+   },
+   {
+    "d": "Equipamentos para a Escola Sebastião Antônio Leite",
+    "v": 12000,
+    "saude": 0
+   },
+   {
+    "d": "Pista de Cooper na GO-330, Vila Mutirão",
+    "v": 16666.73,
+    "saude": 0
+   },
+   {
+    "d": "Calçamento da Rua Espírito Santo, Bairro Nadim Saud",
+    "v": 20000,
+    "saude": 0
+   },
+   {
+    "d": "Equipamentos para a Escola Dr. Natal Gonçalves Araújo",
+    "v": 13694.41,
+    "saude": 0
+   }
+  ],
+  "fonte": "https://sapl.piresdorio.go.leg.br/media/sapl/public/documentoacessorio/2022/867/emendas_impositivas_dos_vereadores_-_plo_n._037.22.pdf",
+  "status": "Apresentada à Lei do Orçamento de 2023 (PLO 37/2022), com valores ajustados em 08/11/2022. O sistema não registra votação separada de cada emenda impositiva.",
+  "lg": 1,
+  "nota": "",
+  "total": 124722.28
+ },
+ {
+  "ano": 2023,
+  "tipo": "impositiva coletiva",
+  "autores": [
+   "marina-mattos-de-aguiar",
+   "wilson-martins-ferreira",
+   "rodrigo-francisco-mesquita"
+  ],
+  "itens": [
+   {
+    "d": "Custeio da Saúde Municipal",
+    "v": 187083.42,
+    "saude": 1
+   },
+   {
+    "d": "Futura sede do Centro de Acolhimento ao Autista (CEAMA)",
+    "v": 187083.42,
+    "saude": 0
+   },
+   {
+    "d": "Reserva do saldo de 2022 para a sede do CEAMA",
+    "v": 212407.85,
+    "saude": 0
+   },
+   {
+    "d": "Reserva do saldo de 2022 para pavimentar a Av. Boulevard Montmartre, Jardim Guanabara",
+    "v": 30239.66,
+    "saude": 0
+   }
+  ],
+  "fonte": "https://sapl.piresdorio.go.leg.br/media/sapl/public/documentoacessorio/2022/872/resposta_ao_oficio_n._422.2022-gp_-__novos_relatorios_das_emendas_impostivas__-_plo_n._037.22.pdf",
+  "status": "Apresentada à Lei do Orçamento de 2023 (PLO 37/2022), com valores ajustados em 08/11/2022. O sistema não registra votação separada de cada emenda impositiva.",
+  "lg": 1,
+  "nota": "",
+  "total": 616814.35
+ },
+ {
+  "ano": 2023,
+  "tipo": "impositiva coletiva",
+  "autores": [
+   "cleber-pereira-barbosa",
+   "luis-jose-de-almeida"
+  ],
+  "itens": [
+   {
+    "d": "Centro de Reabilitação de Saúde",
+    "v": 83148.14,
+    "saude": 1
+   },
+   {
+    "d": "Custeio da Saúde Municipal",
+    "v": 41574.09,
+    "saude": 1
+   },
+   {
+    "d": "Pista de Cooper na GO-330, Vila Mutirão",
+    "v": 124722.28,
+    "saude": 0
+   },
+   {
+    "d": "Reserva do saldo de 2022 para a Pista de Cooper na GO-330",
+    "v": 116765.01,
+    "saude": 0
+   }
+  ],
+  "fonte": "https://sapl.piresdorio.go.leg.br/media/sapl/public/documentoacessorio/2022/872/resposta_ao_oficio_n._422.2022-gp_-__novos_relatorios_das_emendas_impostivas__-_plo_n._037.22.pdf",
+  "status": "Apresentada à Lei do Orçamento de 2023 (PLO 37/2022), com valores ajustados em 08/11/2022. O sistema não registra votação separada de cada emenda impositiva.",
+  "lg": 1,
+  "nota": "",
+  "total": 366209.52
+ },
+ {
+  "ano": 2023,
+  "tipo": "impositiva coletiva",
+  "autores": [
+   "jose-humberto-monteiro-de-paiva-filho",
+   "denilson-eymard-de-castro",
+   "zelia-canhete"
+  ],
+  "itens": [
+   {
+    "d": "Custeio da Saúde Municipal",
+    "v": 187083.42,
+    "saude": 1
+   },
+   {
+    "d": "Sarjeta da Av. Nadim Saud e dissipador na ponte do Ribeirão Monteiros",
+    "v": 124000,
+    "saude": 0
+   },
+   {
+    "d": "Parque infantil e academia na Praça Virmondes Rosa Campos, Jardim Maratá",
+    "v": 63083.47,
+    "saude": 0
+   },
+   {
+    "d": "Reserva do saldo de 2022 para exames e cirurgias oculares",
+    "v": 131765.01,
+    "saude": 1
+   }
+  ],
+  "fonte": "https://sapl.piresdorio.go.leg.br/media/sapl/public/documentoacessorio/2022/872/resposta_ao_oficio_n._422.2022-gp_-__novos_relatorios_das_emendas_impostivas__-_plo_n._037.22.pdf",
+  "status": "Apresentada à Lei do Orçamento de 2023 (PLO 37/2022), com valores ajustados em 08/11/2022. O sistema não registra votação separada de cada emenda impositiva.",
+  "lg": 1,
+  "nota": "",
+  "total": 505931.9
+ },
+ {
+  "ano": 2025,
+  "tipo": "impositiva",
+  "autores": [
+   "marina-mattos-de-aguiar"
+  ],
+  "itens": [
+   {
+    "d": "Subvenção à APAI (maternidade)",
+    "v": 36000,
+    "saude": 0
+   },
+   {
+    "d": "Subvenção ao Asilo São Vicente de Paulo",
+    "v": 10000,
+    "saude": 0
+   },
+   {
+    "d": "Subvenção ao Lions Clube (Leo Clube)",
+    "v": 15000,
+    "saude": 0
+   },
+   {
+    "d": "Subvenção à Câmara de Dirigentes Lojistas (CDL)",
+    "v": 10000,
+    "saude": 0
+   },
+   {
+    "d": "Subvenção à FIME",
+    "v": 10886,
+    "saude": 0
+   },
+   {
+    "d": "Complemento para compra de ambulância",
+    "v": 81886,
+    "saude": 1
+   }
+  ],
+  "fonte": "https://sapl.piresdorio.go.leg.br/media/sapl/public/documentoacessorio/2024/1018/emendas_impositivas_2024_2025.pdf",
+  "status": "Apresentada à Lei do Orçamento de 2025 (PLO 34/2024), aprovada por todos em 19/12/2024. O sistema não registra votação separada de cada emenda impositiva.",
+  "lg": 1,
+  "nota": "",
+  "total": 163772
+ },
+ {
+  "ano": 2025,
+  "tipo": "impositiva",
+  "autores": [
+   "adriana-cristina-santana-sabino-soares",
+   "jose-sandro-barbosa"
+  ],
+  "itens": [
+   {
+    "d": "Mamografias",
+    "v": 50000,
+    "saude": 1
+   },
+   {
+    "d": "Subvenção ao Projeto AME+",
+    "v": 30000,
+    "saude": 1
+   },
+   {
+    "d": "Subvenção à APROAAB (proteção animal)",
+    "v": 23772.21,
+    "saude": 1
+   },
+   {
+    "d": "Subvenção à AIPAIS (proteção animal)",
+    "v": 10000,
+    "saude": 1
+   },
+   {
+    "d": "Parquinho infantil no Jardim Guanabara",
+    "v": 51886.11,
+    "saude": 0
+   },
+   {
+    "d": "Subvenção à Fundação Cristã Educativa",
+    "v": 40000,
+    "saude": 0
+   },
+   {
+    "d": "Subvenção ao Clube de Aventureiros Araras",
+    "v": 30000,
+    "saude": 0
+   },
+   {
+    "d": "Manutenção da quadra da UEG",
+    "v": 16886.1,
+    "saude": 0
+   },
+   {
+    "d": "Subvenção ao Lions Clube (Leo Clube)",
+    "v": 15000,
+    "saude": 0
+   },
+   {
+    "d": "Equipamentos esportivos para as escolas",
+    "v": 10000,
+    "saude": 0
+   },
+   {
+    "d": "Tecnologia assistiva para a entidade Fé em Ação",
+    "v": 50000,
+    "saude": 1
+   }
+  ],
+  "fonte": "https://sapl.piresdorio.go.leg.br/media/sapl/public/documentoacessorio/2024/1018/emendas_impositivas_2024_2025.pdf",
+  "status": "Apresentada à Lei do Orçamento de 2025 (PLO 34/2024), aprovada por todos em 19/12/2024. O sistema não registra votação separada de cada emenda impositiva.",
+  "lg": 1,
+  "nota": "",
+  "total": 327544.42
+ },
+ {
+  "ano": 2025,
+  "tipo": "impositiva",
+  "autores": [
+   "wanderley-luis-da-silva"
+  ],
+  "itens": [
+   {
+    "d": "Compra de ambulância",
+    "v": 81886.1,
+    "saude": 1
+   },
+   {
+    "d": "Subvenção à CDL",
+    "v": 10000,
+    "saude": 0
+   },
+   {
+    "d": "Subvenção à AIPAIS",
+    "v": 3000,
+    "saude": 0
+   },
+   {
+    "d": "Pista de caminhada na Av. Boiadeiro",
+    "v": 68886.1,
+    "saude": 0
+   }
+  ],
+  "fonte": "https://sapl.piresdorio.go.leg.br/media/sapl/public/documentoacessorio/2024/1018/emendas_impositivas_2024_2025.pdf",
+  "status": "Apresentada à Lei do Orçamento de 2025 (PLO 34/2024), aprovada por todos em 19/12/2024. O sistema não registra votação separada de cada emenda impositiva.",
+  "lg": 1,
+  "nota": "",
+  "total": 163772.2
+ },
+ {
+  "ano": 2025,
+  "tipo": "impositiva",
+  "autores": [
+   "marcos-pires-da-silva"
+  ],
+  "itens": [
+   {
+    "d": "Complemento para compra de ambulância",
+    "v": 81886.1,
+    "saude": 1
+   },
+   {
+    "d": "Subvenção à CDL",
+    "v": 15000,
+    "saude": 0
+   },
+   {
+    "d": "Pista de caminhada na Av. Boiadeiro",
+    "v": 66886.1,
+    "saude": 0
+   }
+  ],
+  "fonte": "https://sapl.piresdorio.go.leg.br/media/sapl/public/documentoacessorio/2024/1018/emendas_impositivas_2024_2025.pdf",
+  "status": "Apresentada à Lei do Orçamento de 2025 (PLO 34/2024), aprovada por todos em 19/12/2024. O sistema não registra votação separada de cada emenda impositiva.",
+  "lg": 1,
+  "nota": "",
+  "total": 163772.2
+ },
+ {
+  "ano": 2025,
+  "tipo": "impositiva",
+  "autores": [
+   "rodrigo-francisco-mesquita"
+  ],
+  "itens": [
+   {
+    "d": "Subvenção à Associação Atlética Império Esporte Clube",
+    "v": 70000,
+    "saude": 0
+   },
+   {
+    "d": "Subvenção à CDL",
+    "v": 11886.1,
+    "saude": 0
+   },
+   {
+    "d": "Custeio da Saúde Municipal",
+    "v": 81886.1,
+    "saude": 1
+   }
+  ],
+  "fonte": "https://sapl.piresdorio.go.leg.br/media/sapl/public/documentoacessorio/2024/1018/emendas_impositivas_2024_2025.pdf",
+  "status": "Apresentada à Lei do Orçamento de 2025 (PLO 34/2024), aprovada por todos em 19/12/2024. O sistema não registra votação separada de cada emenda impositiva.",
+  "lg": 1,
+  "nota": "",
+  "total": 163772.2
+ },
+ {
+  "ano": 2025,
+  "tipo": "impositiva",
+  "autores": [
+   "luis-jose-de-almeida"
+  ],
+  "itens": [
+   {
+    "d": "Subvenção à Casa Lar",
+    "v": 10000,
+    "saude": 0
+   },
+   {
+    "d": "Subvenção à AIPAIS",
+    "v": 10000,
+    "saude": 0
+   },
+   {
+    "d": "Subvenção ao Lions Clube (Leo Clube)",
+    "v": 10000,
+    "saude": 0
+   },
+   {
+    "d": "Subvenção à Associação Lar Maria Madalena",
+    "v": 10000,
+    "saude": 0
+   },
+   {
+    "d": "Subvenção ao Asilo São Vicente de Paulo",
+    "v": 21886.1,
+    "saude": 0
+   },
+   {
+    "d": "Compra de ambulância",
+    "v": 81886.1,
+    "saude": 1
+   },
+   {
+    "d": "Subvenção à CDL",
+    "v": 10000,
+    "saude": 0
+   },
+   {
+    "d": "Subvenção à Associação Luz da Humanidade",
+    "v": 10000,
+    "saude": 0
+   }
+  ],
+  "fonte": "https://sapl.piresdorio.go.leg.br/media/sapl/public/documentoacessorio/2024/1018/emendas_impositivas_2024_2025.pdf",
+  "status": "Apresentada à Lei do Orçamento de 2025 (PLO 34/2024), aprovada por todos em 19/12/2024. O sistema não registra votação separada de cada emenda impositiva.",
+  "lg": 1,
+  "nota": "",
+  "total": 163772.2
+ },
+ {
+  "ano": 2025,
+  "tipo": "impositiva",
+  "autores": [
+   "watevilo-benjamin-cotrim-junior"
+  ],
+  "itens": [
+   {
+    "d": "Custeio da Saúde Municipal",
+    "v": 81886.1,
+    "saude": 1
+   },
+   {
+    "d": "Subvenção à entidade Fé em Ação",
+    "v": 30000,
+    "saude": 0
+   },
+   {
+    "d": "Subvenção à entidade Luz da Humanidade",
+    "v": 31886.1,
+    "saude": 0
+   },
+   {
+    "d": "Subvenção à CDL",
+    "v": 20000,
+    "saude": 0
+   }
+  ],
+  "fonte": "https://sapl.piresdorio.go.leg.br/media/sapl/public/documentoacessorio/2024/1018/emendas_impositivas_2024_2025.pdf",
+  "status": "Apresentada à Lei do Orçamento de 2025 (PLO 34/2024), aprovada por todos em 19/12/2024. O sistema não registra votação separada de cada emenda impositiva.",
+  "lg": 1,
+  "nota": "O documento escreve 81.866,10 em números e 81.886,10 por extenso; o total confirma 81.886,10.",
+  "total": 163772.2
+ },
+ {
+  "ano": 2025,
+  "tipo": "impositiva",
+  "autores": [
+   "ariovaldo-goncalves-de-avelar"
+  ],
+  "itens": [
+   {
+    "d": "Subvenção ao Lar Maria Madalena",
+    "v": 81886.1,
+    "saude": 0
+   },
+   {
+    "d": "Custeio da Saúde",
+    "v": 81886.1,
+    "saude": 1
+   }
+  ],
+  "fonte": "https://sapl.piresdorio.go.leg.br/media/sapl/public/documentoacessorio/2024/1018/emendas_impositivas_2024_2025.pdf",
+  "status": "Apresentada à Lei do Orçamento de 2025 (PLO 34/2024), aprovada por todos em 19/12/2024. O sistema não registra votação separada de cada emenda impositiva.",
+  "lg": 1,
+  "nota": "",
+  "total": 163772.2
+ },
+ {
+  "ano": 2025,
+  "tipo": "impositiva",
+  "autores": [
+   "denilson-eymard-de-castro"
+  ],
+  "itens": [
+   {
+    "d": "Custeio da Saúde Municipal",
+    "v": 81886.1,
+    "saude": 1
+   },
+   {
+    "d": "Cascalhamento da estrada sentido região do Salto",
+    "v": 81886.1,
+    "saude": 0
+   }
+  ],
+  "fonte": "https://sapl.piresdorio.go.leg.br/media/sapl/public/documentoacessorio/2024/1018/emendas_impositivas_2024_2025.pdf",
+  "status": "Apresentada à Lei do Orçamento de 2025 (PLO 34/2024), aprovada por todos em 19/12/2024. O sistema não registra votação separada de cada emenda impositiva.",
+  "lg": 1,
+  "nota": "",
+  "total": 163772.2
+ },
+ {
+  "ano": 2025,
+  "tipo": "impositiva",
+  "autores": [
+   "cleber-pereira-barbosa"
+  ],
+  "itens": [
+   {
+    "d": "Subvenção à Associação Deus Proverá",
+    "v": 15000,
+    "saude": 0
+   },
+   {
+    "d": "Subvenção à AIPAIS",
+    "v": 3000,
+    "saude": 0
+   },
+   {
+    "d": "Asfalto na Rua José Mariano de Faria, Travessa Santa Cecília",
+    "v": 48886.1,
+    "saude": 0
+   },
+   {
+    "d": "Complemento para compra de ambulância",
+    "v": 81886.1,
+    "saude": 1
+   },
+   {
+    "d": "Subvenção ao CONSEG e apoio à unidade prisional",
+    "v": 15000,
+    "saude": 0
+   }
+  ],
+  "fonte": "https://sapl.piresdorio.go.leg.br/media/sapl/public/documentoacessorio/2024/1018/emendas_impositivas_2024_2025.pdf",
+  "status": "Apresentada à Lei do Orçamento de 2025 (PLO 34/2024), aprovada por todos em 19/12/2024. O sistema não registra votação separada de cada emenda impositiva.",
+  "lg": 1,
+  "nota": "",
+  "total": 163772.2
+ },
+ {
+  "ano": 2025,
+  "tipo": "impositiva",
+  "autores": [
+   "wilson-martins-ferreira"
+  ],
+  "itens": [
+   {
+    "d": "Complemento para compra de ambulância",
+    "v": 81886.1,
+    "saude": 1
+   },
+   {
+    "d": "Subvenção à CDL",
+    "v": 20000,
+    "saude": 0
+   },
+   {
+    "d": "Subvenção ao Lions Clube",
+    "v": 20000,
+    "saude": 0
+   },
+   {
+    "d": "Subvenção à Associação Luz da Humanidade",
+    "v": 20000,
+    "saude": 0
+   },
+   {
+    "d": "Subvenção à Fundação Pedro José de Sousa",
+    "v": 21886.1,
+    "saude": 0
+   }
+  ],
+  "fonte": "https://sapl.piresdorio.go.leg.br/media/sapl/public/documentoacessorio/2024/1018/emendas_impositivas_2024_2025.pdf",
+  "status": "Apresentada à Lei do Orçamento de 2025 (PLO 34/2024), aprovada por todos em 19/12/2024. O sistema não registra votação separada de cada emenda impositiva.",
+  "lg": 1,
+  "nota": "",
+  "total": 163772.2
+ },
+ {
+  "ano": 2025,
+  "tipo": "impositiva",
+  "autores": [
+   "zelia-canhete"
+  ],
+  "itens": [
+   {
+    "d": "Subvenção à Casa Lar",
+    "v": 20000,
+    "saude": 0
+   },
+   {
+    "d": "Conselho Tutelar",
+    "v": 10000,
+    "saude": 0
+   },
+   {
+    "d": "Subvenção ao Lions Clube (Leo Clube)",
+    "v": 6886.1,
+    "saude": 0
+   },
+   {
+    "d": "Subvenção à entidade AME+",
+    "v": 20000,
+    "saude": 1
+   },
+   {
+    "d": "CAPS (atenção psicossocial)",
+    "v": 20000,
+    "saude": 1
+   },
+   {
+    "d": "Complemento para compra de ambulância",
+    "v": 61886.1,
+    "saude": 1
+   },
+   {
+    "d": "Subvenção à CDL",
+    "v": 5000,
+    "saude": 0
+   },
+   {
+    "d": "Subvenção à Associação Fé em Ação",
+    "v": 20000,
+    "saude": 0
+   }
+  ],
+  "fonte": "https://sapl.piresdorio.go.leg.br/media/sapl/public/documentoacessorio/2024/1018/emendas_impositivas_2024_2025.pdf",
+  "status": "Apresentada à Lei do Orçamento de 2025 (PLO 34/2024), aprovada por todos em 19/12/2024. O sistema não registra votação separada de cada emenda impositiva.",
+  "lg": 1,
+  "nota": "",
+  "total": 163772.2
+ },
+ {
+  "ano": 2026,
+  "tipo": "individual (remanejamento)",
+  "autores": [
+   "marlucia-rosa-vicente"
+  ],
+  "itens": [
+   {
+    "d": "Complexo Municipal de Proteção Animal",
+    "v": 1000000,
+    "saude": 0
+   }
+  ],
+  "fonte": "https://sapl.piresdorio.go.leg.br/media/sapl/public/materialegislativa/2025/1726/parecer_loa_572025_assinado.pdf",
+  "status": "Emenda nº 2 à Lei do Orçamento de 2026 (PLO 57/2025). Rejeitada em 08/12/2025: 3 votos a favor e 8 contra.",
+  "lg": 2,
+  "nota": "",
+  "total": 1000000
+ },
+ {
+  "ano": 2026,
+  "tipo": "individual (remanejamento)",
+  "autores": [
+   "marlucia-rosa-vicente"
+  ],
+  "itens": [
+   {
+    "d": "Castração, proteção e alimentação de cães e gatos",
+    "v": 300000,
+    "saude": 0
+   }
+  ],
+  "fonte": "https://sapl.piresdorio.go.leg.br/media/sapl/public/materialegislativa/2025/1726/parecer_loa_572025_assinado.pdf",
+  "status": "Emenda nº 3 à Lei do Orçamento de 2026 (PLO 57/2025). Aprovada por unanimidade em 08/12/2025.",
+  "lg": 2,
+  "nota": "",
+  "total": 300000
+ },
+ {
+  "ano": 2026,
+  "tipo": "individual (remanejamento)",
+  "autores": [
+   "ana-claudia-saeta-mendes-ferreira"
+  ],
+  "itens": [
+   {
+    "d": "Sistema municipal de videomonitoramento",
+    "v": 400000,
+    "saude": 0
+   }
+  ],
+  "fonte": "https://sapl.piresdorio.go.leg.br/media/sapl/public/materialegislativa/2025/1726/parecer_loa_572025_assinado.pdf",
+  "status": "Emenda nº 4 à Lei do Orçamento de 2026 (PLO 57/2025). Aprovada por unanimidade em 08/12/2025.",
+  "lg": 2,
+  "nota": "",
+  "total": 400000
+ },
+ {
+  "ano": 2026,
+  "tipo": "individual (remanejamento)",
+  "autores": [
+   "leandro-goncalves-cardoso-correa"
+  ],
+  "itens": [
+   {
+    "d": "Ciclismo esportivo municipal",
+    "v": 200000,
+    "saude": 0
+   }
+  ],
+  "fonte": "https://sapl.piresdorio.go.leg.br/media/sapl/public/materialegislativa/2025/1726/parecer_loa_572025_assinado.pdf",
+  "status": "Emenda nº 5 à Lei do Orçamento de 2026 (PLO 57/2025). Aprovada por unanimidade em 08/12/2025.",
+  "lg": 2,
+  "nota": "",
+  "total": 200000
+ },
+ {
+  "ano": 2026,
+  "tipo": "individual (remanejamento)",
+  "autores": [
+   "leandro-goncalves-cardoso-correa"
+  ],
+  "itens": [
+   {
+    "d": "Apoio às escolinhas esportivas e ao esporte amador",
+    "v": 300000,
+    "saude": 0
+   }
+  ],
+  "fonte": "https://sapl.piresdorio.go.leg.br/media/sapl/public/materialegislativa/2025/1726/parecer_loa_572025_assinado.pdf",
+  "status": "Emenda nº 6 à Lei do Orçamento de 2026 (PLO 57/2025). Aprovada por unanimidade em 08/12/2025.",
+  "lg": 2,
+  "nota": "",
+  "total": 300000
+ },
+ {
+  "ano": 2026,
+  "tipo": "individual (remanejamento)",
+  "autores": [
+   "leandro-da-silva-poloniato"
+  ],
+  "itens": [
+   {
+    "d": "Cidade em Movimento: corrida de 5 km",
+    "v": 50000,
+    "saude": 0
+   }
+  ],
+  "fonte": "https://sapl.piresdorio.go.leg.br/media/sapl/public/materialegislativa/2025/1726/parecer_loa_572025_assinado.pdf",
+  "status": "Emenda nº 7 à Lei do Orçamento de 2026 (PLO 57/2025). Aprovada por unanimidade em 08/12/2025.",
+  "lg": 2,
+  "nota": "",
+  "total": 50000
+ },
+ {
+  "ano": 2026,
+  "tipo": "individual (remanejamento)",
+  "autores": [
+   "leandro-da-silva-poloniato"
+  ],
+  "itens": [
+   {
+    "d": "Projeto Guerreiros do Futuro (arte marcial)",
+    "v": 50000,
+    "saude": 0
+   }
+  ],
+  "fonte": "https://sapl.piresdorio.go.leg.br/media/sapl/public/materialegislativa/2025/1726/parecer_loa_572025_assinado.pdf",
+  "status": "Emenda nº 8 à Lei do Orçamento de 2026 (PLO 57/2025). Aprovada por unanimidade em 08/12/2025.",
+  "lg": 2,
+  "nota": "",
+  "total": 50000
+ },
+ {
+  "ano": 2026,
+  "tipo": "individual (remanejamento)",
+  "autores": [
+   "leandro-da-silva-poloniato"
+  ],
+  "itens": [
+   {
+    "d": "Porteira a Dentro: pequeno produtor",
+    "v": 500000,
+    "saude": 0
+   }
+  ],
+  "fonte": "https://sapl.piresdorio.go.leg.br/media/sapl/public/materialegislativa/2025/1726/parecer_loa_572025_assinado.pdf",
+  "status": "Emenda nº 9 à Lei do Orçamento de 2026 (PLO 57/2025). Aprovada por unanimidade em 08/12/2025.",
+  "lg": 2,
+  "nota": "",
+  "total": 500000
+ },
+ {
+  "ano": 2026,
+  "tipo": "individual (remanejamento)",
+  "autores": [
+   "gleick-jose-da-silva"
+  ],
+  "itens": [
+   {
+    "d": "Diversidade com Respeito",
+    "v": 100000,
+    "saude": 0
+   }
+  ],
+  "fonte": "https://sapl.piresdorio.go.leg.br/media/sapl/public/materialegislativa/2025/1726/parecer_loa_572025_assinado.pdf",
+  "status": "Emenda nº 10 à Lei do Orçamento de 2026 (PLO 57/2025). Aprovada em 08/12/2025: 9 votos a favor e 2 contra.",
+  "lg": 2,
+  "nota": "",
+  "total": 100000
+ },
+ {
+  "ano": 2026,
+  "tipo": "individual (remanejamento)",
+  "autores": [
+   "gleick-jose-da-silva"
+  ],
+  "itens": [
+   {
+    "d": "Horta e lavoura comunitária",
+    "v": 100000,
+    "saude": 0
+   }
+  ],
+  "fonte": "https://sapl.piresdorio.go.leg.br/media/sapl/public/materialegislativa/2025/1726/parecer_loa_572025_assinado.pdf",
+  "status": "Emenda nº 11 à Lei do Orçamento de 2026 (PLO 57/2025). Aprovada por unanimidade em 08/12/2025.",
+  "lg": 2,
+  "nota": "",
+  "total": 100000
+ },
+ {
+  "ano": 2026,
+  "tipo": "individual (remanejamento)",
+  "autores": [
+   "gleick-jose-da-silva"
+  ],
+  "itens": [
+   {
+    "d": "Viver Melhor: projeto melhor idade",
+    "v": 100000,
+    "saude": 0
+   }
+  ],
+  "fonte": "https://sapl.piresdorio.go.leg.br/media/sapl/public/materialegislativa/2025/1726/parecer_loa_572025_assinado.pdf",
+  "status": "Emenda nº 12 à Lei do Orçamento de 2026 (PLO 57/2025). Aprovada por unanimidade em 08/12/2025.",
+  "lg": 2,
+  "nota": "",
+  "total": 100000
+ },
+ {
+  "ano": 2026,
+  "tipo": "individual (remanejamento)",
+  "autores": [
+   "gleick-jose-da-silva"
+  ],
+  "itens": [
+   {
+    "d": "Todos pelo Autismo",
+    "v": 100000,
+    "saude": 0
+   }
+  ],
+  "fonte": "https://sapl.piresdorio.go.leg.br/media/sapl/public/materialegislativa/2025/1726/parecer_loa_572025_assinado.pdf",
+  "status": "Emenda nº 13 à Lei do Orçamento de 2026 (PLO 57/2025). Aprovada por unanimidade em 08/12/2025.",
+  "lg": 2,
+  "nota": "",
+  "total": 100000
+ },
+ {
+  "ano": 2026,
+  "tipo": "individual (remanejamento)",
+  "autores": [
+   "gleick-jose-da-silva"
+  ],
+  "itens": [
+   {
+    "d": "Iniciação musical nas escolas",
+    "v": 100000,
+    "saude": 0
+   }
+  ],
+  "fonte": "https://sapl.piresdorio.go.leg.br/media/sapl/public/materialegislativa/2025/1726/parecer_loa_572025_assinado.pdf",
+  "status": "Emenda nº 14 à Lei do Orçamento de 2026 (PLO 57/2025). Aprovada por unanimidade em 08/12/2025.",
+  "lg": 2,
+  "nota": "",
+  "total": 100000
+ },
+ {
+  "ano": 2026,
+  "tipo": "individual (remanejamento)",
+  "autores": [
+   "gleick-jose-da-silva"
+  ],
+  "itens": [
+   {
+    "d": "Saúde mental nas escolas municipais",
+    "v": 60000,
+    "saude": 0
+   }
+  ],
+  "fonte": "https://sapl.piresdorio.go.leg.br/media/sapl/public/materialegislativa/2025/1726/parecer_loa_572025_assinado.pdf",
+  "status": "Emenda nº 15 à Lei do Orçamento de 2026 (PLO 57/2025). Aprovada por unanimidade em 08/12/2025.",
+  "lg": 2,
+  "nota": "",
+  "total": 60000
+ },
+ {
+  "ano": 2026,
+  "tipo": "individual (remanejamento)",
+  "autores": [
+   "gleick-jose-da-silva"
+  ],
+  "itens": [
+   {
+    "d": "Educação para o trânsito",
+    "v": 100000,
+    "saude": 0
+   }
+  ],
+  "fonte": "https://sapl.piresdorio.go.leg.br/media/sapl/public/materialegislativa/2025/1726/parecer_loa_572025_assinado.pdf",
+  "status": "Emenda nº 16 à Lei do Orçamento de 2026 (PLO 57/2025). Aprovada por unanimidade em 08/12/2025.",
+  "lg": 2,
+  "nota": "",
+  "total": 100000
+ },
+ {
+  "ano": 2027,
+  "tipo": "individual (remanejamento)",
+  "autores": [
+   "gleick-jose-da-silva"
+  ],
+  "itens": [
+   {
+    "d": "Políticas públicas LGBTQIA+",
+    "v": 60000,
+    "saude": 0
+   },
+   {
+    "d": "Política municipal da pessoa idosa",
+    "v": 80000,
+    "saude": 0
+   },
+   {
+    "d": "Política municipal de atenção às pessoas com autismo",
+    "v": 100000,
+    "saude": 0
+   },
+   {
+    "d": "Acessibilidade, ruas e calçadas",
+    "v": 120000,
+    "saude": 0
+   },
+   {
+    "d": "Artistas locais, fanfarra e orquestras",
+    "v": 120000,
+    "saude": 0
+   },
+   {
+    "d": "Projeto Jovem Poeta e Feira Literária",
+    "v": 60000,
+    "saude": 0
+   },
+   {
+    "d": "Valorização dos agentes de saúde e de combate às endemias",
+    "v": 80000,
+    "saude": 0
+   }
+  ],
+  "fonte": "https://sapl.piresdorio.go.leg.br/media/sapl/public/documentoacessorio/2026/1299/emenda_gleick_assinado.pdf",
+  "status": "Proposta apresentada em 10/12/2026 à Lei do Orçamento de 2027 (PLO 56/2026). O sistema ainda não mostra o resultado desta emenda.",
+  "lg": 2,
+  "nota": "",
+  "total": 620000
+ },
+ {
+  "ano": 2027,
+  "tipo": "individual (remanejamento)",
+  "autores": [
+   "marlucia-rosa-vicente"
+  ],
+  "itens": [
+   {
+    "d": "Hospital público veterinário",
+    "v": 1300000,
+    "saude": 0
+   },
+   {
+    "d": "Centro de atendimento terapêutico e estimulação sensorial infantil",
+    "v": 350000,
+    "saude": 1
+   },
+   {
+    "d": "Avaliações e laudos para crianças de baixa renda (TEA, TDAH)",
+    "v": 200000,
+    "saude": 1
+   }
+  ],
+  "fonte": "https://sapl.piresdorio.go.leg.br/media/sapl/public/documentoacessorio/2026/1300/emenda_malu_assinado.pdf",
+  "status": "Proposta apresentada em 10/12/2026 à Lei do Orçamento de 2027 (PLO 56/2026). O sistema ainda não mostra o resultado desta emenda.",
+  "lg": 2,
+  "nota": "",
+  "total": 1850000
+ },
+ {
+  "ano": 2027,
+  "tipo": "individual (remanejamento)",
+  "autores": [
+   "luciano-de-souza"
+  ],
+  "itens": [
+   {
+    "d": "Areia na quadra e academia ao ar livre na praça da Rua José Miguel Espíndola Filho com Rua Michel Santinoni",
+    "v": 200000,
+    "saude": 0
+   }
+  ],
+  "fonte": "https://sapl.piresdorio.go.leg.br/media/sapl/public/documentoacessorio/2026/1301/emenda_lucin_assinado.pdf",
+  "status": "Proposta apresentada em 10/12/2026 à Lei do Orçamento de 2027 (PLO 56/2026). O sistema ainda não mostra o resultado desta emenda.",
+  "lg": 2,
+  "nota": "",
+  "total": 200000
+ },
+ {
+  "ano": 2027,
+  "tipo": "individual (remanejamento)",
+  "autores": [
+   "jaci-sebastiao-da-silva"
+  ],
+  "itens": [
+   {
+    "d": "Evento de vôlei (Secretaria de Esportes)",
+    "v": 200000,
+    "saude": 0
+   }
+  ],
+  "fonte": "https://sapl.piresdorio.go.leg.br/media/sapl/public/documentoacessorio/2026/1303/proposta_de_emenda_jacizao_assinado.pdf",
+  "status": "Proposta apresentada em 10/12/2026 à Lei do Orçamento de 2027 (PLO 56/2026). O sistema ainda não mostra o resultado desta emenda.",
+  "lg": 2,
+  "nota": "",
+  "total": 200000
+ },
+ {
+  "ano": 2027,
+  "tipo": "individual (texto)",
+  "autores": [
+   "wanderley-luis-da-silva"
+  ],
+  "itens": [
+   {
+    "d": "Reduz de 30% para 15% o limite para a Prefeitura mudar o orçamento sem nova lei",
+    "v": null,
+    "saude": 0
+   }
+  ],
+  "fonte": "https://sapl.piresdorio.go.leg.br/media/sapl/public/documentoacessorio/2026/1302/emenda_wanderley_retificadora_assinado.pdf",
+  "status": "Proposta apresentada em 10/12/2026 à Lei do Orçamento de 2027 (PLO 56/2026). O sistema ainda não mostra o resultado desta emenda.",
+  "lg": 2,
+  "nota": "",
+  "total": 0
+ }
+]
