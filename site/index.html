@@ -176,9 +176,13 @@ input:focus-visible,button:focus-visible,a:focus-visible,summary:focus-visible,s
 select{font:inherit;font-size:16px;padding:10px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);min-height:44px}
 .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
 .more{font:inherit;font-weight:700;border:1px solid var(--line);background:var(--bg);color:var(--acc);border-radius:8px;padding:10px 14px;min-height:44px;cursor:pointer;margin:6px 0}
-footer{border-top:1px solid var(--line);padding:20px 0 40px;font-size:14px;color:var(--mut)}
+footer{border-top:1px solid var(--line);padding:20px 0 76px;font-size:14px;color:var(--mut)}
 .visitas{display:inline-flex;align-items:center;gap:8px;background:var(--tinta);color:#fff;border-radius:999px;padding:6px 14px;font-size:14px;font-weight:600}
 .visitas[hidden]{display:none}
+.denuncie{position:fixed;right:14px;bottom:14px;z-index:4;display:inline-flex;align-items:center;gap:6px;background:#b42318;color:#fff;text-decoration:none;font-weight:800;font-size:12.5px;padding:6px 11px;border-radius:999px;box-shadow:0 4px 14px rgba(20,33,61,.3)}
+.denuncie:hover{background:#912018}
+.denuncie:focus-visible{outline:3px solid var(--sinal);outline-offset:2px}
+header.aberto~.denuncie{display:none}
 .visitas strong{color:var(--sinal);font-size:16px;font-weight:800;font-variant-numeric:tabular-nums}
 ol li,ul li{margin:4px 0}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
@@ -195,6 +199,7 @@ ol li,ul li{margin:4px 0}
 </div></header>
 <div class="selo"><div class="wrap"><p class="selo-i">Iniciativa popular para acompanhamento dos seus vereadores</p><p class="selo-t">O Radar não dá nota nem opinião política.</p><p class="selo-s"><a href="#como-funciona" style="color:#fff">A régua de avaliação está explicada na página.</a></p></div></div>
 <div id="tip" role="tooltip"></div><main class="wrap" id="app"><p class="note">Carregando os dados oficiais da Câmara…</p></main>
+<a class="denuncie" href="mailto:radarpiresdorio@gmail.com?subject=Den%C3%BAncia%20-%20Radar%20de%20Pires%20do%20Rio&amp;body=O%20que%20aconteceu%3A%20%0AQuem%20est%C3%A1%20envolvido%3A%20%0AQuando%20e%20onde%3A%20%0AProvas%20(fotos%2C%20documentos%2C%20links)%3A%20" title="Denuncie: envie um e-mail para radarpiresdorio@gmail.com" aria-label="Denuncie por e-mail para radarpiresdorio@gmail.com"><span aria-hidden="true">📣</span>Denuncie</a>
 <footer class="wrap">
   <p class="visitas" id="visitas" hidden><span aria-hidden="true">👁</span><span><strong id="visitas-n"></strong> visitas ao Radar <small style="opacity:.7;font-weight:500">· atualizado a cada poucas horas</small></span></p>
   <p>Todos os números vêm do sistema oficial da Câmara Municipal de Pires do Rio (<a href="https://sapl.piresdorio.go.leg.br/">sapl.piresdorio.go.leg.br</a>), publicado sob licença Creative Commons Atribuição-CompartilhaIgual 4.0. O Radar não dá nota nem opinião: só organiza o que a Câmara publicou.</p>
