@@ -50,13 +50,22 @@ h1::after{content:"";display:block;width:56px;height:5px;border-radius:3px;backg
 nav{display:none;width:100%;grid-template-columns:repeat(auto-fill,minmax(min(100%,150px),1fr));gap:6px;padding:4px 0 14px;max-height:calc(100vh - 110px);max-height:calc(100dvh - 110px);overflow-y:auto}
 header.aberto nav{display:grid}
 nav a{flex:none;background:var(--soft);display:flex;align-items:center;min-height:42px}
-.menu-btn{margin-left:auto;display:flex;align-items:center;gap:10px;font:inherit;font-weight:800;font-size:15px;color:#fff;background:var(--tinta);border:0;border-radius:10px;padding:8px 14px;min-height:42px;cursor:pointer}
+.menu-btn{margin-left:auto;display:flex;align-items:center;gap:10px;font:inherit;font-weight:800;font-size:15px;color:var(--tinta);background:var(--sinal);border:0;border-radius:10px;padding:8px 14px;min-height:42px;box-shadow:0 3px 0 #b77d00;cursor:pointer}
 .menu-btn .ico{display:inline-flex;flex-direction:column;gap:4px}
 .menu-btn .ico i{display:block;width:20px;height:2.5px;border-radius:2px;background:currentColor;transition:transform .15s,opacity .15s}
 header.aberto .menu-btn .ico i:nth-child(1){transform:translateY(6.5px) rotate(45deg)}
 header.aberto .menu-btn .ico i:nth-child(2){opacity:0}
 header.aberto .menu-btn .ico i:nth-child(3){transform:translateY(-6.5px) rotate(-45deg)}
-.menu-btn .onde{font-weight:600;opacity:.8;font-size:14px;border-left:1px solid #ffffff55;padding-left:10px}
+.menu-btn .onde{font-weight:700;opacity:.85;font-size:14px;border-left:1px solid rgba(20,33,61,.35);padding-left:10px}
+header.aberto .menu-btn{background:var(--tinta);color:#fff;box-shadow:none}
+header.aberto .menu-btn .onde{border-left-color:#ffffff55}
+.top{position:relative}
+.chama .menu-btn{animation:chama 1.6s ease-out infinite}
+@keyframes chama{0%{box-shadow:0 3px 0 #b77d00,0 0 0 0 rgba(242,166,0,.75)}70%{box-shadow:0 3px 0 #b77d00,0 0 0 14px rgba(242,166,0,0)}100%{box-shadow:0 3px 0 #b77d00,0 0 0 0 rgba(242,166,0,0)}}
+.balao{position:absolute;right:16px;top:calc(100% + 2px);z-index:6;margin:0;background:#fff;color:var(--tinta);border:2px solid var(--sinal);font-size:13.5px;font-weight:800;padding:8px 12px;border-radius:10px;box-shadow:0 8px 22px rgba(20,33,61,.35);max-width:230px;cursor:pointer}
+.balao::before{content:"";position:absolute;right:26px;top:-9px;width:14px;height:14px;background:#fff;border-left:2px solid var(--sinal);border-top:2px solid var(--sinal);transform:rotate(45deg)}
+header.aberto .balao{display:none}
+@media (prefers-reduced-motion:reduce){.chama .menu-btn{animation:none}}
 @media (max-width:420px){.menu-btn .onde{display:none}}
 nav a{--c:#1f5fae;padding:9px 12px;border-radius:10px;text-decoration:none;color:#fff;background:var(--c)!important;font-weight:800;font-size:14.5px;gap:10px;box-shadow:0 4px 0 rgba(0,0,0,.22);transition:transform .1s,box-shadow .1s}
 nav a::after{content:"›";margin-left:auto;font-size:19px;line-height:1;opacity:.75}
@@ -179,6 +188,7 @@ ol li,ul li{margin:4px 0}
 <header><div class="wrap top">
   <a class="logo" href="#painel" aria-label="Radar de Pires do Rio, início"><svg class="marca" width="36" height="36" viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="vr" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#19b5ac" stop-opacity=".95"/><stop offset="1" stop-color="#19b5ac" stop-opacity="0"/></linearGradient></defs><rect width="64" height="64" rx="16" fill="#14213d"/><g fill="none" stroke="#7fd8d2" stroke-opacity=".55" stroke-width="2.4"><circle cx="32" cy="32" r="22"/><circle cx="32" cy="32" r="14"/><circle cx="32" cy="32" r="6"/></g><path d="M32 32 L32 10 A22 22 0 0 1 51.05 21 Z" fill="url(#vr)"/><line x1="32" y1="32" x2="51.05" y2="21" stroke="#19b5ac" stroke-width="3" stroke-linecap="round"/><circle cx="42.5" cy="17.5" r="4" fill="#f2a600"/><circle cx="32" cy="32" r="3" fill="#ffffff"/></svg><span class="wm"><b>RADAR</b><span>de Pires do Rio</span><small>A Câmara em dados oficiais</small></span></a>
   <button type="button" class="menu-btn" id="menu-btn" aria-expanded="false" aria-controls="menu"><span class="ico" aria-hidden="true"><i></i><i></i><i></i></span><span>Menu</span><span class="onde" id="menu-onde"></span></button>
+  <p class="balao" id="balao" hidden>👆 Toque aqui para ver todas as seções do Radar</p>
   <nav aria-label="Seções" id="menu">
     <a href="#painel">Painel</a><a href="#inicio">Vereadores</a><a href="#temas">Votos por tema</a><a href="#ranking">Ranking</a><a href="#custos">Quanto custa cada vereador</a><a href="#indicadores">Indicadores</a><a href="#diarias">Diárias</a><a href="#emendas">Emendas e recursos</a><a href="#quebra-molas">Quebra-molas</a><a href="#bairros">Bairros</a><a href="#busca">Sua rua</a><a href="#repetidos">Pedidos que voltam</a><a href="#como-funciona">Como funciona</a>
   </nav>
@@ -261,7 +271,16 @@ function abreMenu(on) {
   const hd = document.querySelector('header'), b = document.getElementById('menu-btn');
   if (!hd || !b) return;
   hd.classList.toggle('aberto', on); b.setAttribute('aria-expanded', String(on));
+  if (on) { hd.classList.remove('chama'); const bl = document.getElementById('balao'); if (bl) bl.hidden = true; try { localStorage.setItem('radar-menu-visto', '1'); } catch (e) {} }
 }
+(() => {
+  let visto = false; try { visto = localStorage.getItem('radar-menu-visto') === '1'; } catch (e) {}
+  if (visto) return;
+  document.querySelector('header').classList.add('chama');
+  const bl = document.getElementById('balao'); bl.hidden = false;
+  bl.addEventListener('click', e => { e.stopPropagation(); abreMenu(true); });
+  setTimeout(() => { bl.hidden = true; }, 12000);
+})();
 document.getElementById('menu-btn').addEventListener('click', () => abreMenu(!document.querySelector('header').classList.contains('aberto')));
 document.getElementById('menu').addEventListener('click', e => { if (e.target.closest('a')) abreMenu(false); });
 document.addEventListener('click', e => { if (!e.target.closest('header')) abreMenu(false); });
@@ -919,7 +938,6 @@ fetch('data.json').then(r => { if (!r.ok) throw new Error(r.status); return r.js
   D = d;
   document.getElementById('atualizado').textContent = 'Dados coletados em ' + d.gerado_em + ' (horário de Brasília).';
   route();
-  if (!location.hash || location.hash === '#painel') abreMenu(true);
 }).catch(e => { app.innerHTML = '<p class="warn">Não foi possível carregar os dados (' + esc(e.message) + '). Tente recarregar a página.</p>'; });
 }
 </script>
