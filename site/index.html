@@ -66,7 +66,7 @@ nav a[aria-current=page]{outline:3px solid var(--sinal);outline-offset:2px}
 nav a[aria-current=page]::after{content:"● aqui";font-size:12px;font-weight:700;opacity:.9}
 nav a:nth-child(1){--c:#1f5fae}nav a:nth-child(2){--c:#b4531c}nav a:nth-child(3){--c:#0a7d63}nav a:nth-child(4){--c:var(--sinal);color:var(--tinta)}
 nav a:nth-child(5){--c:#7a4fb3}nav a:nth-child(6){--c:#a8336b}nav a:nth-child(7){--c:#8a6300}nav a:nth-child(8){--c:#2f6f8f}
-nav a:nth-child(9){--c:#4d6b1e}nav a:nth-child(10){--c:#0b6f6a}nav a:nth-child(11){--c:#5b4a9e}nav a:nth-child(12){--c:#14213d}
+nav a:nth-child(9){--c:#4d6b1e}nav a:nth-child(10){--c:#0b6f6a}nav a:nth-child(11){--c:#5b4a9e}nav a:nth-child(12){--c:#3d5a80}nav a:nth-child(13){--c:#14213d}
 main{padding:20px 0 60px}
 h1{font-size:clamp(30px,6vw,46px);line-height:1.08;margin:8px 0 12px;font-weight:800}
 h2{font-size:24px;line-height:1.2;margin:36px 0 10px}
@@ -104,6 +104,8 @@ summary .c{float:right;color:var(--mut);font-weight:600}
 .pill{display:inline-block;font-size:12px;font-weight:700;padding:2px 8px;border-radius:99px;background:var(--soft);margin-right:6px}
 .v-Sim{background:#dceafb}.v-Não{background:#fde4d7}.v-Abstenção,.v-Não-Votou{background:var(--soft)}
 .chart{margin:10px 0 6px}
+.scroll{overflow-x:auto;max-width:100%;-webkit-overflow-scrolling:touch}
+.chart.rs .crow{grid-template-columns:minmax(0,9.5em) minmax(0,1fr) 6.4em}
 .crow{display:grid;grid-template-columns:minmax(0,9.5em) minmax(0,1fr) 3.2em;gap:8px;align-items:center;padding:4px 0;text-decoration:none;color:var(--ink);font-size:14px}
 a.crow:hover .cname,a.crow:focus-visible .cname{color:var(--acc);text-decoration:underline}
 .cname{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -156,6 +158,7 @@ select{font:inherit;font-size:16px;padding:10px;border-radius:8px;border:1px sol
 .more{font:inherit;font-weight:700;border:1px solid var(--line);background:var(--bg);color:var(--acc);border-radius:8px;padding:10px 14px;min-height:44px;cursor:pointer;margin:6px 0}
 footer{border-top:1px solid var(--line);padding:20px 0 40px;font-size:14px;color:var(--mut)}
 .visitas{display:inline-flex;align-items:center;gap:8px;background:var(--tinta);color:#fff;border-radius:999px;padding:8px 16px;font-size:15px;font-weight:600}
+.visitas[hidden]{display:none}
 .visitas strong{color:var(--sinal);font-size:18px;font-weight:800;font-variant-numeric:tabular-nums}
 ol li,ul li{margin:4px 0}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
@@ -166,7 +169,7 @@ ol li,ul li{margin:4px 0}
   <a class="logo" href="#painel" aria-label="Radar de Pires do Rio, início"><svg class="marca" width="36" height="36" viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="vr" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#19b5ac" stop-opacity=".95"/><stop offset="1" stop-color="#19b5ac" stop-opacity="0"/></linearGradient></defs><rect width="64" height="64" rx="16" fill="#14213d"/><g fill="none" stroke="#7fd8d2" stroke-opacity=".55" stroke-width="2.4"><circle cx="32" cy="32" r="22"/><circle cx="32" cy="32" r="14"/><circle cx="32" cy="32" r="6"/></g><path d="M32 32 L32 10 A22 22 0 0 1 51.05 21 Z" fill="url(#vr)"/><line x1="32" y1="32" x2="51.05" y2="21" stroke="#19b5ac" stroke-width="3" stroke-linecap="round"/><circle cx="42.5" cy="17.5" r="4" fill="#f2a600"/><circle cx="32" cy="32" r="3" fill="#ffffff"/></svg><span class="wm"><b>RADAR</b><span>de Pires do Rio</span><small>A Câmara em dados oficiais</small></span></a>
   <button type="button" class="menu-btn" id="menu-btn" aria-expanded="false" aria-controls="menu"><span class="ico" aria-hidden="true"><i></i><i></i><i></i></span><span>Menu</span><span class="onde" id="menu-onde"></span></button>
   <nav aria-label="Seções" id="menu">
-    <a href="#painel">Painel</a><a href="#inicio">Vereadores</a><a href="#temas">Votos por tema</a><a href="#ranking">Ranking</a><a href="#indicadores">Indicadores</a><a href="#diarias">Diárias</a><a href="#emendas">Emendas e recursos</a><a href="#quebra-molas">Quebra-molas</a><a href="#bairros">Bairros</a><a href="#busca">Sua rua</a><a href="#repetidos">Pedidos que voltam</a><a href="#como-funciona">Como funciona</a>
+    <a href="#painel">Painel</a><a href="#inicio">Vereadores</a><a href="#temas">Votos por tema</a><a href="#ranking">Ranking</a><a href="#custos">Quanto custa cada vereador</a><a href="#indicadores">Indicadores</a><a href="#diarias">Diárias</a><a href="#emendas">Emendas e recursos</a><a href="#quebra-molas">Quebra-molas</a><a href="#bairros">Bairros</a><a href="#busca">Sua rua</a><a href="#repetidos">Pedidos que voltam</a><a href="#como-funciona">Como funciona</a>
   </nav>
 </div></header>
 <div class="selo"><div class="wrap"><p class="selo-i">Iniciativa popular para acompanhamento dos seus vereadores</p><p class="selo-t">O Radar não dá nota nem opinião política.</p><p class="selo-s"><a href="#como-funciona" style="color:#fff">A régua de avaliação está explicada na página.</a></p></div></div>
@@ -288,7 +291,7 @@ function graficos(vs) {
   const cs = vs.filter(v => v.custo).sort((a, b) => (b.custo.bruto + b.custo.diarias) - (a.custo.bruto + a.custo.diarias));
   if (cs.length && D.custo_info) {
     const maxC = Math.max(...cs.map(v => v.custo.bruto + v.custo.diarias));
-    h += '<div class="panel"><h3>Quanto cada vereador custou à Câmara, do maior para o menor</h3><p class="note">Subsídio bruto pago na folha e diárias de viagem, somados no período desta legislatura (folha até ' + esc(D.custo_info.folha_ate) + '). Fonte: <a href="' + esc(D.custo_info.portal) + '/cidadao/transparencia/sgservidores" target="_blank" rel="noopener">portal da transparência da Câmara</a>.</p><div class="chart">' +
+    h += '<div class="panel"><h3>Quanto cada vereador custou à Câmara, do maior para o menor</h3><p class="note">Subsídio bruto pago na folha e diárias de viagem, somados no período desta legislatura (folha até ' + esc(D.custo_info.folha_ate) + '). Fonte: <a href="' + esc(D.custo_info.portal) + '/cidadao/transparencia/sgservidores" target="_blank" rel="noopener">portal da transparência da Câmara</a>.</p><div class="chart rs">' +
       cs.map(v => crow(v.nome, '#' + fichaHash(v), [[Math.round(v.custo.bruto), 'var(--s1)', 'subsídio bruto R$'], [Math.round(v.custo.diarias), 'var(--s2)', 'diárias R$']], maxC, brl(v.custo.bruto + v.custo.diarias))).join('') +
       '</div>' + legenda([['var(--s1)', 'Subsídio bruto'], ['var(--s2)', 'Diárias']]) + '<p class="note">O subsídio é fixado em lei e é quase igual para todos; a diferença entre os vereadores vem sobretudo das diárias. Não inclui encargos pagos pela Câmara. A Câmara declara que não existe cota parlamentar nem verba indenizatória.</p></div>';
   }
@@ -644,7 +647,7 @@ function diarias() {
     '<div class="fig"><div class="n" style="color:' + DC.dentro + '">' + brl(tot('dentro')) + '</div><div class="t">dentro de Goiás, ' + qn('dentro') + ' viagens</div></div>' +
     '<div class="fig"><div class="n" style="color:' + DC.fora + '">' + brl(tot('fora')) + '</div><div class="t">fora de Goiás, ' + qn('fora') + ' viagens</div></div>' +
     (qn('incerto') ? '<div class="fig"><div class="n">' + brl(tot('incerto')) + '</div><div class="t">local não identificado, ' + qn('incerto') + ' viagens</div></div>' : '') + '</div>' +
-    '<div class="panel"><h3>Diárias por vereador, do maior para o menor</h3><div class="chart">' +
+    '<div class="panel"><h3>Diárias por vereador, do maior para o menor</h3><div class="chart rs">' +
     por.map(([v, t, n, s]) => crow(v.nome, '#' + fichaHash(v), [[Math.round(t.dentro), DC.dentro, 'dentro de Goiás R$'], [Math.round(t.fora), DC.fora, 'fora de Goiás R$'], [Math.round(t.incerto), DC.incerto, 'local não identificado R$']], max, brl(s))).join('') +
     '</div>' + legenda(['dentro', 'fora', 'incerto'].map(k => [DC[k], DN[k]])) + '</div>' +
     '<h2>Cada viagem</h2>' + por.filter(x => x[3]).map(([v, t, n, s]) => '<details><summary>' + esc(v.nome) + ' <span class="c">' + brl(s) + ' · ' + (n.dentro + n.fora + n.incerto) + ' viagens</span></summary><ul>' +
@@ -653,6 +656,33 @@ function diarias() {
     '<p class="note">Fonte: <a href="' + portal + '/cidadao/transparencia/diarias_cnt" target="_blank" rel="noopener">diárias publicadas no portal da transparência da Câmara</a>. O destino é o que o portal informa; o Radar marca como fora de Goiás os destinos em Brasília (DF) e em São Paulo. "Centro de Apoio Municipal" aparece sem cidade e fica como local não identificado. O portal tem poucos lançamentos de diárias antes de 2023.</p>';
   app.innerHTML = h;
   app.querySelectorAll('[data-leg]').forEach(b => b.addEventListener('click', () => { legAtual = +b.dataset.leg; diarias(); }));
+}
+
+function custos() {
+  const vs = vereadoresDa(legAtual).filter(v => v.custo);
+  const tot = v => v.custo.bruto + v.custo.diarias;
+  const cs = vs.slice().sort((a, b) => tot(b) - tot(a));
+  const portal = esc((D.custo_info || {}).portal || '');
+  const soma = k => cs.reduce((a, v) => a + (k ? v.custo[k] : tot(v)), 0);
+  const baixo = v => v.custo.meses && v.custo.bruto / v.custo.meses < 1000;
+  const maxC = Math.max(1, ...cs.map(tot));
+  let h = '<h1>Quanto custa cada vereador</h1><p class="lead">Quanto a Câmara pagou a cada vereador, do maior para o menor: subsídio bruto da folha de pagamento e diárias de viagem.</p>' + segLeg();
+  if (!cs.length || !D.custo_info) { app.innerHTML = h + '<p>O portal da transparência não tem lançamentos de folha ou diárias para esta legislatura.</p>'; }
+  else {
+    h += '<div class="figs"><div class="fig key"><div class="n">' + brl(soma()) + '</div><div class="t">pagos aos ' + cs.length + ' vereadores nesta legislatura' + (legAtual === 2 ? ' (folha até ' + esc(D.custo_info.folha_ate) + ')' : '') + '</div></div>' +
+      '<div class="fig"><div class="n">' + brl(soma('bruto')) + '</div><div class="t">em subsídio bruto</div></div>' +
+      '<div class="fig"><div class="n">' + brl(soma('diarias')) + '</div><div class="t">em diárias de viagem</div></div></div>' +
+      '<div class="panel"><h3>Total por vereador, do maior para o menor</h3><div class="chart rs">' +
+      cs.map(v => crow(v.nome + (baixo(v) ? ' *' : ''), '#' + fichaHash(v), [[Math.round(v.custo.bruto), 'var(--s1)', 'subsídio bruto R$'], [Math.round(v.custo.diarias), 'var(--s2)', 'diárias R$']], maxC, brl(tot(v)))).join('') +
+      '</div>' + legenda([['var(--s1)', 'Subsídio bruto'], ['var(--s2)', 'Diárias']]) + '</div>' +
+      '<div class="panel"><div class="scroll"><table><thead><tr><th>Vereador</th><th class="num">Total</th><th class="num">Subsídio bruto</th><th class="num">Meses na folha</th><th class="num">Média por mês</th><th class="num">Diárias</th><th class="num">Viagens</th></tr></thead><tbody>' +
+      cs.map(v => '<tr><td><a href="#' + fichaHash(v) + '">' + esc(v.nome) + '</a>' + (baixo(v) ? ' *' : '') + '</td><td class="num"><strong>' + brl(tot(v)) + '</strong></td><td class="num">' + brl(v.custo.bruto) + '</td><td class="num">' + v.custo.meses + '</td><td class="num">' + (v.custo.meses ? brl(v.custo.bruto / v.custo.meses) : '–') + '</td><td class="num">' + brl(v.custo.diarias) + '</td><td class="num">' + v.custo.diarias_lista.length + '</td></tr>').join('') +
+      '</tbody></table></div></div>' +
+      (cs.some(baixo) ? '<p class="note">* Os valores lançados na folha do portal para este vereador são muito baixos em vários meses (alguns de R$ 1,00). O Radar mostra como está publicado e não sabe o motivo.</p>' : '') +
+      '<p class="note">O subsídio é fixado em lei e é quase igual para todos; a diferença entre os vereadores vem sobretudo das diárias e do número de meses no mandato. Valores brutos, antes dos descontos, como publicados no portal da transparência da Câmara (folha de ' + esc(D.custo_info.folha_de) + ' a ' + esc(D.custo_info.folha_ate) + '). Não inclui encargos pagos pela Câmara. A Câmara declara que não existe cota parlamentar nem verba indenizatória. Fontes: <a href="' + portal + '/cidadao/transparencia/sgservidores" target="_blank" rel="noopener">folha de pagamento</a> e <a href="' + portal + '/cidadao/transparencia/diarias_cnt" target="_blank" rel="noopener">diárias</a>. Detalhe das viagens em <a href="#diarias">Diárias</a>.</p>';
+    app.innerHTML = h;
+  }
+  app.querySelectorAll('[data-leg]').forEach(b => b.addEventListener('click', () => { legAtual = +b.dataset.leg; custos(); }));
 }
 
 const nomeK = k => { const v = D.vereadores.find(x => x.k === k); return v ? v.nome : k; };
@@ -689,7 +719,7 @@ function emendas() {
   const max = Math.max(1, ...por.map(x => x[1] + x[2] + x[3] + x[4]));
   const rec = (D.recursos || []).filter(([id]) => (D.materias[id] || {}).lg === legAtual);
   let h = '<h1>Emendas e busca de recursos</h1><p class="lead">O que cada vereador propôs no orçamento da cidade e quando pediu recursos a deputados, ao Estado ou à União, pelos documentos oficiais da Câmara.</p>' + segLeg() +
-    '<div class="panel"><h3>Valor das emendas propostas por cada vereador, do maior para o menor</h3><p class="note">Emenda individual conta inteira. Emenda coletiva, assinada por um grupo, foi dividida em partes iguais entre os autores: <b>esse valor é uma estimativa do Radar</b>. Emendas impositivas seguem os artigos 142-A e 142-B da Lei Orgânica, que dão a cada vereador uma cota igual, com metade para a saúde.</p><div class="chart">' +
+    '<div class="panel"><h3>Valor das emendas propostas por cada vereador, do maior para o menor</h3><p class="note">Emenda individual conta inteira. Emenda coletiva, assinada por um grupo, foi dividida em partes iguais entre os autores: <b>esse valor é uma estimativa do Radar</b>. Emendas impositivas seguem os artigos 142-A e 142-B da Lei Orgânica, que dão a cada vereador uma cota igual, com metade para a saúde.</p><div class="chart rs">' +
     por.map(([v, ind, col, rej, pen]) => crow(v.nome, '#' + fichaHash(v), [[Math.round(ind), '#1f5fae', 'emenda individual R$'], [Math.round(col), '#0a7d63', 'parte estimada em emenda coletiva R$'], [Math.round(pen), '#f2a600', 'proposta ainda sem resultado R$'], [Math.round(rej), '#c9ced6', 'rejeitada R$']], max, brl(ind + col + pen))).join('') +
     '</div>' + legenda([['#1f5fae', 'Emenda individual'], ['#0a7d63', 'Parte estimada em emenda coletiva'], ['#f2a600', 'Proposta ainda sem resultado'], ['#c9ced6', 'Rejeitada pelo plenário']]) + '<p class="note">O número ao lado de cada nome soma o que foi proposto, sem as emendas rejeitadas.</p></div>' +
     (legAtual === 1 ? '<p class="warn">Orçamento de 2024: não encontramos no sistema da Câmara o documento com as emendas dos vereadores. Dado ausente não é falta: pode existir em outro lugar.</p>' : '<p class="warn">Orçamento de 2026: o Radar mostra as emendas individuais votadas uma a uma em 08/12/2025, com o resultado de cada uma. As emendas impositivas desse ano não aparecem em documento próprio no sistema da Câmara. Orçamento de 2027: as propostas foram apresentadas em 10/12/2026 e o sistema ainda não mostra o resultado de cada uma.</p>') +
@@ -832,6 +862,7 @@ function route() {
   else if (h === 'marca') marca();
   else if (h === 'indicadores') indicadores();
   else if (h === 'ranking') ranking();
+  else if (h === 'custos') custos();
   else if (h === 'quebra-molas') quebraMolas();
   else if (h === 'como-funciona') como();
   else inicio();
