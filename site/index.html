@@ -201,7 +201,7 @@ ol li,ul li{margin:4px 0}
 <div id="tip" role="tooltip"></div><main class="wrap" id="app"><p class="note">Carregando os dados oficiais da Câmara…</p></main>
 <a class="denuncie" href="mailto:radarpiresdorio@gmail.com?subject=Den%C3%BAncia%20-%20Radar%20de%20Pires%20do%20Rio&amp;body=O%20que%20aconteceu%3A%20%0AQuem%20est%C3%A1%20envolvido%3A%20%0AQuando%20e%20onde%3A%20%0AProvas%20(fotos%2C%20documentos%2C%20links)%3A%20" title="Denuncie: envie um e-mail para radarpiresdorio@gmail.com" aria-label="Denuncie por e-mail para radarpiresdorio@gmail.com"><span aria-hidden="true">📣</span>Denuncie</a>
 <footer class="wrap">
-  <p class="visitas" id="visitas" hidden><span aria-hidden="true">👁</span><span><strong id="visitas-n"></strong> visitas ao Radar <small style="opacity:.7;font-weight:500">· atualizado a cada poucas horas</small></span></p>
+  <p class="visitas" id="visitas" hidden><span aria-hidden="true">👁</span><span><span id="visitas-p"></span><span id="visitas-t"></span> <small style="opacity:.7;font-weight:500">· atualizado a cada poucas horas</small></span></p>
   <p>Todos os números vêm do sistema oficial da Câmara Municipal de Pires do Rio (<a href="https://sapl.piresdorio.go.leg.br/">sapl.piresdorio.go.leg.br</a>), publicado sob licença Creative Commons Atribuição-CompartilhaIgual 4.0. O Radar não dá nota nem opinião: só organiza o que a Câmara publicou.</p>
   <p id="atualizado"></p>
   <p class="ind">O Radar é um projeto independente, sem ligação com a Câmara Municipal nem com a Prefeitura de Pires do Rio. Não usa brasão nem cores oficiais. <a href="#marca">Identidade visual</a></p>
@@ -911,14 +911,17 @@ function slideTema(t, vs) {
     (recentes.length ? '<h3>' + (div ? 'Votações com divergência mais recentes' : 'Votações mais recentes') + '</h3>' + recentes.map(r => { const m = D.mat_votada[r.m] || {}; return '<div class="it"><div class="h">' + esc(dataBR(r.d)) + ' · resultado: ' + esc(r.res) + (r.nao ? ' · ' + r.nao + ' voto(s) contra ou abstenção' : '') + '</div><div>' + esc(m.t) + ' nº ' + esc(m.n) + '/' + esc(m.a) + ' – ' + esc(m.e) + '</div><div class="h"><a href="' + linkMat(r.m) + '" target="_blank" rel="noopener">ver na Câmara</a></div></div>'; }).join('') : '');
 }
 
+// '#painel' é a própria página inicial: conta tudo em '/'
+const pagina = () => location.hash === '#painel' ? '/' : '/' + location.hash;
 function conta() {
-  const p = '/' + location.hash;
+  const p = pagina();
   if (!window.goatcounter || !goatcounter.count || conta.ult === p) return;
   conta.ult = p; goatcounter.count({path: p});
 }
 function route() {
   if (!D) return;
   conta();
+  selo();
   const h = decodeURIComponent(location.hash.slice(1)) || 'painel';
   setNav(h);
   if (h.startsWith('v-')) {
@@ -942,12 +945,28 @@ function route() {
 }
 addEventListener('hashchange', route);
 document.getElementById('gc').addEventListener('load', () => { if (D) conta(); });
-fetch('https://radarpiresdorio.goatcounter.com/counter/TOTAL.json').then(r => r.ok ? r.json() : Promise.reject()).then(j => {
+// Lê um número do GoatCounter; página sem nenhum acesso responde 404 com count 0. null = não deu para ler.
+const lidos = {};
+const acessos = p => lidos[p] = lidos[p] || fetch('https://radarpiresdorio.goatcounter.com/counter/' + encodeURIComponent(p) + '.json').then(r => r.json()).then(j => {
   const n = parseInt(String(j.count).replace(/\D/g, ''), 10);
-  if (!n) return;
-  document.getElementById('visitas-n').textContent = n.toLocaleString('pt-BR');
-  document.getElementById('visitas').hidden = false;
-}).catch(() => {});
+  return isNaN(n) ? null : n;
+}).catch(() => { delete lidos[p]; return null; });
+// Selo do rodapé: acessos da página aberta e total do Radar
+function selo() {
+  const p = pagina(), el = document.getElementById('visitas');
+  const txt = (id, n, um, varios) => { document.getElementById(id).innerHTML = n ? '<strong>' + n.toLocaleString('pt-BR') + '</strong> ' + (n === 1 ? um : varios) : ''; };
+  // '/#painel' guarda os acessos antigos da página inicial
+  Promise.all([acessos(p), p === '/' ? acessos('/#painel') : 0, acessos('TOTAL')]).then(([n, antigo, total]) => {
+    if (p !== pagina()) return;
+    txt('visitas-p', n === null ? 0 : n + (antigo || 0), 'acesso a esta página', 'acessos a esta página');
+    if (n === 0 && !antigo) document.getElementById('visitas-p').textContent = 'Esta página ainda não tem acessos contados';
+    txt('visitas-t', total, 'no Radar todo', 'no Radar todo');
+    const doisLados = document.getElementById('visitas-p').textContent && total;
+    if (doisLados) document.getElementById('visitas-t').prepend(' · ');
+    else if (total) txt('visitas-t', total, 'acesso no Radar todo', 'acessos no Radar todo');
+    el.hidden = n === null && !total;
+  });
+}
 fetch('data.json').then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).then(d => {
   D = d;
   document.getElementById('atualizado').textContent = 'Dados coletados em ' + d.gerado_em + ' (horário de Brasília).';
