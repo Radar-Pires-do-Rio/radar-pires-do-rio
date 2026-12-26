@@ -916,7 +916,9 @@ const pagina = () => location.hash === '#painel' ? '/' : '/' + location.hash;
 function conta() {
   const p = pagina();
   if (!window.goatcounter || !goatcounter.count || conta.ult === p) return;
-  conta.ult = p; goatcounter.count({path: p});
+  conta.ult = p;
+  // no_session: conta toda abertura, mesmo repetida pela mesma pessoa
+  goatcounter.count({path: p, no_session: true});
 }
 function route() {
   if (!D) return;
