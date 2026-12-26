@@ -69,14 +69,13 @@ for k, pe in pessoas.items():
                 ini, fim = min(ini, cur[0]), max(fim, cur[1])
             pe["mandatos"][lg] = (ini, fim)
 
-# ---------- Mesa Diretora (presidência por sessão legislativa) ----------
-sl = {x["id"]: x for x in L("parlamentares_sessaolegislativa")}
+# ---------- Mesa Diretora (cada mesa traz a data de início e a legislatura) ----------
 mesas = {x["id"]: x for x in L("parlamentares_mesadiretora")}
 cargo = {x["id"]: x["descricao"] for x in L("parlamentares_cargomesa")}
 mesa_por_pessoa = C.defaultdict(list)
 for c in L("parlamentares_composicaomesa"):
-    s_ = sl[mesas[c["mesa_diretora"]]["sessao_legislativa"]]
-    mesa_por_pessoa[pessoa_de[c["parlamentar"]]].append([s_["data_inicio"][:4], cargo[c["cargo"]], s_["legislatura"]])
+    m_ = mesas[c["mesa_diretora"]]
+    mesa_por_pessoa[pessoa_de[c["parlamentar"]]].append([m_["data_inicio"][:4], cargo[c["cargo"]], m_["legislatura"]])
 
 # ---------- presença ----------
 pres_por_sessao = C.defaultdict(set)

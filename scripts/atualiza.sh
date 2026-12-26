@@ -3,7 +3,7 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 T=$(mktemp -d)
-python3 -I scripts/coleta.py "$T/api" parlamentares/parlamentar/ parlamentares/legislatura/ parlamentares/mandato/ parlamentares/filiacao/ parlamentares/partido/ parlamentares/sessaolegislativa/ parlamentares/mesadiretora/ parlamentares/composicaomesa/ parlamentares/cargomesa/ sessao/sessaoplenaria/ sessao/tiposessaoplenaria/ sessao/sessaoplenariapresenca/ sessao/justificativaausencia/ sessao/ordemdia/ sessao/expedientemateria/ sessao/presencaordemdia/ sessao/registrovotacao/ sessao/votoparlamentar/ sessao/tiporesultadovotacao/ materia/materialegislativa/ materia/tipomaterialegislativa/ materia/autoria/ base/autor/
+python3 -I scripts/coleta.py "$T/api" parlamentares/parlamentar/ parlamentares/legislatura/ parlamentares/mandato/ parlamentares/filiacao/ parlamentares/partido/ parlamentares/mesadiretora/ parlamentares/composicaomesa/ parlamentares/cargomesa/ sessao/sessaoplenaria/ sessao/tiposessaoplenaria/ sessao/sessaoplenariapresenca/ sessao/justificativaausencia/ sessao/ordemdia/ sessao/expedientemateria/ sessao/presencaordemdia/ sessao/registrovotacao/ sessao/votoparlamentar/ sessao/tiporesultadovotacao/ materia/materialegislativa/ materia/tipomaterialegislativa/ materia/autoria/ base/autor/
 mkdir -p "$T/transp"
 python3 -I scripts/coleta_folha.py "$T/transp/folha_vereadores.json"
 python3 -I scripts/coleta_diarias.py "$T/transp/diarias_todas.json"
